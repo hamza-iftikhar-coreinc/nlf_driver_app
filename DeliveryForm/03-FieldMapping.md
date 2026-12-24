@@ -15,7 +15,7 @@ The screen uses the full Studio source names, including the API category, for ex
 
 ### Expanded receipt contract
 
-The driver API guide defines `GET /deliveryForms({deliveryId})?$expand=products,stateMiles`. The receipt is one object. Its `stateMiles` property is an array of records and `stateMilesTotal` is a decimal. Page 50601 links page 50603 by Delivery Form ID. The API also defines a standalone state entity set, but the app does not require that source. See [the driver API guide](../../src/DriverApp/README.md) and [expanded receipt setup](ExpandedReceipt.md). Page 50601 also links product page 50602 by Delivery Form ID. The action requests both child arrays without a separate products or stateMiles table.
+The driver API guide defines `GET /deliveryForms({deliveryId})?$expand=products,stateMiles`. The receipt is one object. Its `stateMiles` property is an array of records and `stateMilesTotal` is a decimal. Page 50601 links page 50603 by Delivery Form ID. The API also defines a standalone state entity set, but the app does not require that source. See [the driver API guide](https://github.com/ahmadnawaz121/nlf-transportation-hub/blob/dev/src/DriverApp/README.md) and [expanded receipt setup](ExpandedReceipt.md). Page 50601 also links product page 50602 by Delivery Form ID. The action requests both child arrays without a separate products or stateMiles table.
 
 ## Receipt fields
 
