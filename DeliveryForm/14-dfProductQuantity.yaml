@@ -1,0 +1,37 @@
+- dfProductQtyTitle:
+    Control: Label@2.5.1
+    Properties:
+      X: =dfProductList.Width * If(dfReceipt.Width >= dfReceipt.Height, 0.77, 0.50)
+      Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 14, 118) / 16
+      Width: =dfProductList.Width * If(dfReceipt.Width >= dfReceipt.Height, 0.21, 0.47)
+      Height: =dfBrand.Size * 1.75
+      Text: ="Delivered" & If(IsBlank(ThisItem.unitOfMeasureCode), "", " (" & ThisItem.unitOfMeasureCode & ")")
+      Size: =dfBrand.Size
+      Color: =ColorValue("#183B3C")
+      FontWeight: =FontWeight.Semibold
+      Align: =Align.Center
+      PaddingLeft: =0
+      PaddingRight: =0
+      PaddingTop: =0
+      PaddingBottom: =0
+- dfProductQty:
+    Control: Classic/TextInput@2.3.2
+    Properties:
+      X: =dfProductList.Width * If(dfReceipt.Width >= dfReceipt.Height, 0.77, 0.50)
+      Y: =dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 14, 118) / 16 + 1.75)
+      Width: =dfProductList.Width * If(dfReceipt.Width >= dfReceipt.Height, 0.21, 0.47)
+      Height: =dfBrand.Size * 3.25
+      Default: =LookUp(colDfQuantities, lineId = Text(ThisItem.id)).qty
+      OnChange: |-
+        =UpdateIf(colDfQuantities, lineId = Text(ThisItem.id), {qty: Self.Text})
+      HintText: ="0"
+      AccessibleLabel: ="Delivered quantity for " & Coalesce(ThisItem.description, ThisItem.productNo)
+      Size: =dfBrand.Size * 1.125
+      Align: =Align.Center
+      Color: =ColorValue("#183B3C")
+      Fill: =Color.White
+      BorderColor: =ColorValue("#ACC6BF")
+      BorderThickness: =1
+      PaddingTop: =0
+      PaddingBottom: =0
+      DisplayMode: =If(!dfCanEdit, DisplayMode.View, DisplayMode.Edit)

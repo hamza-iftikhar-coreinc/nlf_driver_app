@@ -1,0 +1,173 @@
+- dfSectionProducts:
+    Control: GroupContainer@1.5.0
+    Variant: ManualLayout
+    Properties:
+      AlignInContainer: =AlignInContainer.Stretch
+      FillPortions: =0
+      LayoutMinWidth: =0
+      LayoutMinHeight: =dfBrand.Size * If(dfProductsClosed, 66, If(IsEmpty(dfProductRows), 164, 96 + Min(CountRows(dfProductRows), 3) * If(dfReceipt.Width >= dfReceipt.Height, 124, 210))) / 16
+      Height: =dfBrand.Size * If(dfProductsClosed, 66, If(IsEmpty(dfProductRows), 164, 96 + Min(CountRows(dfProductRows), 3) * If(dfReceipt.Width >= dfReceipt.Height, 124, 210))) / 16
+      Fill: =Color.White
+    Children:
+      - dfToggleProducts:
+          Control: Classic/Button@2.2.0
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =dfBrand.Size * 66 / 16
+            Text: =If(dfProductsClosed, "+    ", "−    ") & "Products" & If(dfProductsLoaded, "   (" & Text(CountRows(dfProductRows)) & ")", "")
+            OnSelect: =Set(dfProductsClosed, !dfProductsClosed)
+            Tooltip: =If(dfProductsClosed, "Expand ", "Collapse ") & "Products"
+            Size: =dfBrand.Size * 1.1875
+            FontWeight: =FontWeight.Semibold
+            Align: =Align.Left
+            PaddingLeft: =dfBrand.Size * 1.375
+            Fill: =If(dfProductsClosed, ColorValue("#DCEBE6"), ColorValue("#20534F"))
+            Color: =If(dfProductsClosed, ColorValue("#183B3C"), Color.White)
+            HoverFill: =ColorValue("#08665E")
+            HoverColor: =Color.White
+            PressedFill: =ColorValue("#183B3C")
+            PressedColor: =Color.White
+            BorderThickness: =0
+            RadiusTopLeft: =6
+            RadiusTopRight: =6
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - dfProductEmpty:
+          Control: Label@2.5.1
+          Properties:
+            X: =Parent.Width * 0.025
+            Y: =dfBrand.Size * 78 / 16
+            Width: =Parent.Width * 0.95
+            Height: =dfBrand.Size * 74 / 16
+            Visible: =!dfProductsClosed && IsEmpty(dfProductRows)
+            Text: =If(dfProductsLoaded, "No products were returned for this receipt.", "Product details are unavailable on this connection.")
+            Size: =dfBrand.Size
+            Color: =ColorValue("#486568")
+            Fill: =ColorValue("#F4F7F5")
+            PaddingLeft: =dfBrand.Size
+            PaddingRight: =dfBrand.Size
+            PaddingTop: =0
+            PaddingBottom: =0
+      - dfProductList:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            X: =Parent.Width * 0.025
+            Y: =dfBrand.Size * 78 / 16
+            Width: =Parent.Width * 0.95
+            Height: =dfBrand.Size * (Min(CountRows(dfProductRows), 3) * If(dfReceipt.Width >= dfReceipt.Height, 124, 210)) / 16 + 3
+            Visible: =!dfProductsClosed && !IsEmpty(dfProductRows)
+            Items: =dfProductRows
+            TemplateSize: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 124, 210) / 16
+            TemplatePadding: =0
+            ShowScrollbar: =true
+            AccessibleLabel: ="Products for " & dfCurrent.deliveryFormId
+          Children:
+            - dfProductName:
+                Control: Label@2.5.1
+                Properties:
+                  X: =0
+                  Y: =0
+                  Width: =dfProductList.Width * If(dfReceipt.Width >= dfReceipt.Height, 0.51, 0.97)
+                  Height: =dfBrand.Size * 3.375
+                  Text: =Coalesce(ThisItem.description, ThisItem.productNo, "Unnamed product")
+                  Size: =dfBrand.Size * 1.125
+                  Color: =ColorValue("#183B3C")
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  PaddingBottom: =0
+                  FontWeight: =FontWeight.Semibold
+                  Wrap: =true
+                  Overflow: =Overflow.Scroll
+            - dfProductDetails:
+                Control: Label@2.5.1
+                Properties:
+                  X: =0
+                  Y: =dfBrand.Size * 3.375
+                  Width: =dfProductList.Width * If(dfReceipt.Width >= dfReceipt.Height, 0.51, 0.97)
+                  Height: =dfBrand.Size * 3.75
+                  Text: |-
+                    =Concat(Filter(Table({part: If(!IsBlank(ThisItem.description), ThisItem.productNo)}, {part: Switch(Substitute(Substitute(Text(ThisItem.woodSpecies), "_x0020_", " "), "_", " "), "Not Specified", "", "Mixed", "Pine and Hardwood", Text(ThisItem.woodSpecies))}, {part: ThisItem.productNotes}), !IsBlank(part)), part, "   /   ")
+                  Size: =dfBrand.Size
+                  Color: =ColorValue("#486568")
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  PaddingBottom: =0
+                  VerticalAlign: =VerticalAlign.Top
+                  Wrap: =true
+                  Overflow: =Overflow.Scroll
+            - dfProductOrdered:
+                Control: Label@2.5.1
+                Properties:
+                  X: =dfProductList.Width * If(dfReceipt.Width >= dfReceipt.Height, 0.54, 0)
+                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 14, 118) / 16
+                  Width: =dfProductList.Width * If(dfReceipt.Width >= dfReceipt.Height, 0.21, 0.47)
+                  Height: =dfBrand.Size * 5
+                  Text: ="Ordered" & Char(10) & If(IsBlank(ThisItem.orderedQuantity), "—", Text(ThisItem.orderedQuantity) & If(IsBlank(ThisItem.unitOfMeasureCode), "", " " & ThisItem.unitOfMeasureCode))
+                  Size: =dfBrand.Size
+                  Color: =ColorValue("#183B3C")
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  PaddingBottom: =0
+                  Align: =Align.Center
+                  Fill: =ColorValue("#F4F7F5")
+                  FontWeight: =FontWeight.Semibold
+                  Wrap: =true
+                  Overflow: =Overflow.Scroll
+            - dfProductQtyTitle:
+                Control: Label@2.5.1
+                Properties:
+                  X: =dfProductList.Width * If(dfReceipt.Width >= dfReceipt.Height, 0.77, 0.50)
+                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 14, 118) / 16
+                  Width: =dfProductList.Width * If(dfReceipt.Width >= dfReceipt.Height, 0.21, 0.47)
+                  Height: =dfBrand.Size * 1.75
+                  Text: ="Delivered" & If(IsBlank(ThisItem.unitOfMeasureCode), "", " (" & ThisItem.unitOfMeasureCode & ")")
+                  Size: =dfBrand.Size
+                  Color: =ColorValue("#183B3C")
+                  FontWeight: =FontWeight.Semibold
+                  Align: =Align.Center
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  PaddingBottom: =0
+            - dfProductQty:
+                Control: Classic/TextInput@2.3.2
+                Properties:
+                  X: =dfProductList.Width * If(dfReceipt.Width >= dfReceipt.Height, 0.77, 0.50)
+                  Y: =dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 14, 118) / 16 + 1.75)
+                  Width: =dfProductList.Width * If(dfReceipt.Width >= dfReceipt.Height, 0.21, 0.47)
+                  Height: =dfBrand.Size * 3.25
+                  Default: =LookUp(colDfQuantities, lineId = Text(ThisItem.id)).qty
+                  OnChange: |-
+                    =UpdateIf(colDfQuantities, lineId = Text(ThisItem.id), {qty: Self.Text})
+                  HintText: ="0"
+                  AccessibleLabel: ="Delivered quantity for " & Coalesce(ThisItem.description, ThisItem.productNo)
+                  Size: =dfBrand.Size * 1.125
+                  Align: =Align.Center
+                  Color: =ColorValue("#183B3C")
+                  Fill: =Color.White
+                  BorderColor: =ColorValue("#ACC6BF")
+                  BorderThickness: =1
+                  PaddingTop: =0
+                  PaddingBottom: =0
+                  DisplayMode: =If(!dfCanEdit, DisplayMode.View, DisplayMode.Edit)
+            - dfProductRule:
+                Control: Label@2.5.1
+                Properties:
+                  X: =0
+                  Y: =dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 124, 210) - 4) / 16
+                  Width: =dfProductList.Width * 0.98
+                  Height: =1
+                  Text: =""
+                  Size: =dfBrand.Size
+                  Color: =ColorValue("#183B3C")
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  PaddingBottom: =0
+                  Fill: =ColorValue("#DCEBE6")

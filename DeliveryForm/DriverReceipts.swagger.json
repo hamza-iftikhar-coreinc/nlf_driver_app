@@ -1,0 +1,409 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "DriverReceipts",
+    "version": "1.1",
+    "description": "Find the Business Central company during setup and read assigned receipts with products and state mileage."
+  },
+  "host": "api.businesscentral.dynamics.com",
+  "basePath": "/v2.0",
+  "schemes": [
+    "https"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/{environmentName}/api/v2.0/companies": {
+      "get": {
+        "operationId": "ListCompanies",
+        "summary": "Find the company ID during setup",
+        "parameters": [
+          {
+            "name": "environmentName",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Business Central environment name used by the existing driver tables."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Business Central companies accessible to the signed-in user",
+            "schema": {
+              "type": "object",
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "name"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "displayName": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Company lookup failed"
+          }
+        }
+      }
+    },
+    "/{environmentName}/api/transport/driver/v1.0/companies({companyId})/deliveryForms({deliveryId})": {
+      "get": {
+        "operationId": "GetDelivery",
+        "summary": "Get receipt with products and state mileage",
+        "parameters": [
+          {
+            "name": "environmentName",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Business Central environment name used by the existing driver tables."
+          },
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Company GUID returned by ListCompanies for the selected company."
+          },
+          {
+            "name": "deliveryId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "SystemId of the selected delivery form."
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "default": "products,stateMiles",
+            "x-ms-visibility": "internal"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Receipt with products and state mileage",
+            "schema": {
+              "$ref": "#/definitions/Receipt"
+            }
+          },
+          "default": {
+            "description": "Business Central request failed"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Receipt": {
+      "type": "object",
+      "required": [
+        "id",
+        "loadId",
+        "deliveryFormId",
+        "loadFormId",
+        "stateMilesTotal",
+        "stateMiles",
+        "products"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "deliveryFormId": {
+          "type": "string"
+        },
+        "loadId": {
+          "type": "string"
+        },
+        "loadFormId": {
+          "type": "string"
+        },
+        "requestId": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "detailsInitialized": {
+          "type": "boolean"
+        },
+        "receiptDate": {
+          "type": "string"
+        },
+        "vehicleNo": {
+          "type": "string"
+        },
+        "trailerNo": {
+          "type": "string"
+        },
+        "driverId": {
+          "type": "string"
+        },
+        "driverName": {
+          "type": "string"
+        },
+        "outsideHaulerName": {
+          "type": "string"
+        },
+        "timeStart": {
+          "type": "string"
+        },
+        "timeEnd": {
+          "type": "string"
+        },
+        "waitTimeMinutes": {
+          "type": "number",
+          "format": "double"
+        },
+        "previousLoadOdometer": {
+          "type": "number",
+          "format": "double"
+        },
+        "odometerStart": {
+          "type": "number",
+          "format": "double"
+        },
+        "odometerAtDelivery": {
+          "type": "number",
+          "format": "double"
+        },
+        "milesSinceLastLoad": {
+          "type": "number",
+          "format": "double"
+        },
+        "totalMiles": {
+          "type": "number",
+          "format": "double"
+        },
+        "stateMilesTotal": {
+          "type": "number",
+          "format": "double"
+        },
+        "milesReasonShop": {
+          "type": "boolean"
+        },
+        "milesReasonFuel": {
+          "type": "boolean"
+        },
+        "milesReasonEmptyReturn": {
+          "type": "boolean"
+        },
+        "milesReasonOther": {
+          "type": "string"
+        },
+        "pickupFrom": {
+          "type": "string"
+        },
+        "tractNo": {
+          "type": "string"
+        },
+        "woodCutBy": {
+          "type": "string"
+        },
+        "cuttingContractor": {
+          "type": "string"
+        },
+        "scaleTicketNo": {
+          "type": "string"
+        },
+        "scaleLocation": {
+          "type": "string"
+        },
+        "grossWeight": {
+          "type": "number",
+          "format": "double"
+        },
+        "tareWeight": {
+          "type": "number",
+          "format": "double"
+        },
+        "netWeight": {
+          "type": "number",
+          "format": "double"
+        },
+        "notWeighed": {
+          "type": "boolean"
+        },
+        "baleCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "weightUnit": {
+          "type": "string"
+        },
+        "deliveredTo": {
+          "type": "string"
+        },
+        "customerNo": {
+          "type": "string"
+        },
+        "customerName": {
+          "type": "string"
+        },
+        "farmName": {
+          "type": "string"
+        },
+        "farmNo": {
+          "type": "string"
+        },
+        "houseNo": {
+          "type": "string"
+        },
+        "poNo": {
+          "type": "string"
+        },
+        "deliveryAddress": {
+          "type": "string"
+        },
+        "otherDetails": {
+          "type": "string"
+        },
+        "driverSignature": {
+          "type": "string"
+        },
+        "signedAt": {
+          "type": "string"
+        },
+        "startedAt": {
+          "type": "string"
+        },
+        "completedAt": {
+          "type": "string"
+        },
+        "companyName": {
+          "type": "string"
+        },
+        "companyPhone": {
+          "type": "string"
+        },
+        "stateMiles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/StateMileage"
+          }
+        },
+        "products": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DeliveryProduct"
+          }
+        }
+      }
+    },
+    "StateMileage": {
+      "type": "object",
+      "required": [
+        "id",
+        "deliveryId",
+        "deliveryFormId",
+        "stateCode",
+        "miles"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "deliveryId": {
+          "type": "string"
+        },
+        "deliveryFormId": {
+          "type": "string"
+        },
+        "stateCode": {
+          "type": "string"
+        },
+        "miles": {
+          "type": "number",
+          "format": "double"
+        }
+      }
+    },
+    "DeliveryProduct": {
+      "type": "object",
+      "required": [
+        "id",
+        "deliveryId",
+        "deliveryFormId",
+        "lineNo",
+        "productNo",
+        "orderedQuantity",
+        "unitOfMeasureCode",
+        "deliveredQuantity"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "deliveryId": {
+          "type": "string"
+        },
+        "deliveryFormId": {
+          "type": "string"
+        },
+        "lineNo": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "productNo": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "orderedQuantity": {
+          "type": "number",
+          "format": "double"
+        },
+        "unitOfMeasureCode": {
+          "type": "string"
+        },
+        "deliveredQuantity": {
+          "type": "number",
+          "format": "double"
+        },
+        "woodSpecies": {
+          "type": "string"
+        },
+        "productNotes": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "securityDefinitions": {
+    "oauth2": {
+      "type": "oauth2",
+      "flow": "accessCode",
+      "authorizationUrl": "https://login.microsoftonline.com/organizations/oauth2/authorize",
+      "tokenUrl": "https://login.microsoftonline.com/organizations/oauth2/token",
+      "scopes": {}
+    }
+  },
+  "security": [
+    {
+      "oauth2": []
+    }
+  ]
+}

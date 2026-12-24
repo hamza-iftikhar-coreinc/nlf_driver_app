@@ -1,0 +1,30 @@
+# Business Central dependencies
+.alpackages/
+.alcache/
+
+# Compiled extension packages
+*.app
+
+# Debugging and temporary files
+.snapshots/
+.rad/
+*.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# VS Code local configuration
+.vscode/settings.json
+
+PowerApps
+PowerApps.md
+loadContext.md
+
+DeliveryForm-Organization-Source.zip
+DeliveryForm-WithProducts-Reference.zip

@@ -1,0 +1,325 @@
+- dfProbe:
+    Control: GroupContainer@1.5.0
+    Variant: ManualLayout
+    Properties:
+      X: =0
+      Y: =0
+      Width: =600
+      Height: =600
+      Fill: =ColorValue("#F4F7F5")
+    Children:
+      - dfProbeText:
+          Control: Label@2.5.1
+          Properties:
+            X: =20
+            Y: =15
+            Width: =560
+            Height: =50
+            Text: ="Delivery receipt   /   Paste test"
+            Color: =ColorValue("#183B3C")
+            Size: =22
+      - dfProbeDateTitle:
+          Control: Label@2.5.1
+          Properties:
+            X: =20
+            Y: =75
+            Width: =260
+            Height: =30
+            Text: ="Delivery date"
+            Color: =ColorValue("#183B3C")
+            Size: =13
+            PaddingLeft: =0
+      - dfProbeDate:
+          Control: Classic/DatePicker@2.6.0
+          Properties:
+            X: =20
+            Y: =108
+            Width: =260
+            Height: =48
+            Format: ="mmm d, yyyy"
+            IsEditable: =false
+            Fill: =Color.White
+            IconFill: =Color.White
+            IconBackground: =ColorValue("#08665E")
+      - dfProbeTimeTitle:
+          Control: Label@2.5.1
+          Properties:
+            X: =300
+            Y: =75
+            Width: =260
+            Height: =30
+            Text: ="Time start"
+            Color: =ColorValue("#183B3C")
+            Size: =13
+            PaddingLeft: =0
+      - dfProbeTime:
+          Control: Classic/Button@2.2.0
+          Properties:
+            X: =300
+            Y: =108
+            Width: =260
+            Height: =48
+            Text: =If(IsBlank(dfProbeValue), "Choose a time", dfProbeValue)
+            OnSelect: |-
+              =Set(dfProbeH, If(IsBlank(dfProbeValue), Hour(Now()), Value(Left(dfProbeValue, 2), "en-US")));
+              Set(dfProbeM, If(IsBlank(dfProbeValue), Minute(Now()), Value(Right(dfProbeValue, 2), "en-US")));
+              Set(dfProbeOpen, true)
+            Align: =Align.Left
+            PaddingLeft: =12
+            Size: =14
+            Fill: =Color.White
+            Color: =If(IsBlank(dfProbeValue), ColorValue("#486568"), ColorValue("#183B3C"))
+            BorderColor: =ColorValue("#ACC6BF")
+            BorderThickness: =1
+            HoverFill: =ColorValue("#DCF0E8")
+            HoverColor: =ColorValue("#183B3C")
+            PressedFill: =ColorValue("#DCF0E8")
+            PressedColor: =ColorValue("#183B3C")
+      - dfProbeResult:
+          Control: Label@2.5.1
+          Properties:
+            X: =20
+            Y: =175
+            Width: =540
+            Height: =45
+            Text: ="Selected   " & Text(dfProbeDate.SelectedDate, "[$-en-US]yyyy-mm-dd") & "   " & Coalesce(dfProbeValue, "no time")
+            Color: =ColorValue("#183B3C")
+            Size: =15
+            PaddingLeft: =0
+      - dfProbeShade:
+          Control: Classic/Button@2.2.0
+          Properties:
+            X: =0
+            Y: =0
+            Width: =600
+            Height: =600
+            Visible: =dfProbeOpen
+            Text: =""
+            OnSelect: =false
+            Fill: =RGBA(24, 59, 60, 0.6)
+            HoverFill: =Self.Fill
+            PressedFill: =Self.Fill
+            BorderThickness: =0
+      - dfProbeCard:
+          Control: Label@2.5.1
+          Properties:
+            X: =70
+            Y: =10
+            Width: =460
+            Height: =580
+            Visible: =dfProbeOpen
+            Text: =""
+            Fill: =Color.White
+      - dfProbePickTitle:
+          Control: Label@2.5.1
+          Properties:
+            X: =90
+            Y: =20
+            Width: =300
+            Height: =30
+            Visible: =dfProbeOpen
+            Text: ="Time start (24-hour)"
+            Color: =ColorValue("#486568")
+            Size: =13
+            PaddingLeft: =0
+      - dfProbePick:
+          Control: Label@2.5.1
+          Properties:
+            X: =90
+            Y: =50
+            Width: =250
+            Height: =56
+            Visible: =dfProbeOpen
+            Text: =Text(dfProbeH, "[$-en-US]00") & ":" & Text(dfProbeM, "[$-en-US]00")
+            Color: =ColorValue("#183B3C")
+            Size: =30
+            FontWeight: =FontWeight.Semibold
+            PaddingLeft: =0
+      - dfProbeNow:
+          Control: Classic/Button@2.2.0
+          Properties:
+            X: =390
+            Y: =56
+            Width: =114
+            Height: =44
+            Visible: =dfProbeOpen
+            Text: ="Now"
+            OnSelect: |-
+              =Set(dfProbeH, Hour(Now()));
+              Set(dfProbeM, Minute(Now()))
+            Size: =14
+            Fill: =ColorValue("#DCF0E8")
+            Color: =ColorValue("#08665E")
+            HoverFill: =ColorValue("#183B3C")
+            HoverColor: =Color.White
+            PressedFill: =ColorValue("#183B3C")
+            PressedColor: =Color.White
+            BorderThickness: =0
+      - dfProbeHourTitle:
+          Control: Label@2.5.1
+          Properties:
+            X: =90
+            Y: =110
+            Width: =200
+            Height: =26
+            Visible: =dfProbeOpen
+            Text: ="Hour"
+            Color: =ColorValue("#486568")
+            Size: =13
+            PaddingLeft: =0
+      - dfProbeHours:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            X: =90
+            Y: =138
+            Width: =420
+            Height: =208
+            Visible: =dfProbeOpen
+            Items: =Sequence(24, 0)
+            WrapCount: =6
+            TemplateSize: =52
+            TemplatePadding: =0
+            ShowScrollbar: =false
+            AccessibleLabel: ="Hours"
+          Children:
+            - dfProbeHourPick:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  X: =3
+                  Y: =3
+                  Width: =64
+                  Height: =46
+                  Text: =Text(ThisItem.Value, "[$-en-US]00")
+                  OnSelect: =Set(dfProbeH, ThisItem.Value)
+                  Size: =14
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Fill: =If(ThisItem.Value = dfProbeH, ColorValue("#08665E"), ColorValue("#F4F7F5"))
+                  Color: =If(ThisItem.Value = dfProbeH, Color.White, ColorValue("#183B3C"))
+                  HoverFill: =ColorValue("#183B3C")
+                  HoverColor: =Color.White
+                  PressedFill: =ColorValue("#183B3C")
+                  PressedColor: =Color.White
+                  BorderThickness: =0
+      - dfProbeMinutes:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            X: =90
+            Y: =396
+            Width: =420
+            Height: =104
+            Visible: =dfProbeOpen
+            Items: =Sequence(12, 0, 5)
+            WrapCount: =6
+            TemplateSize: =52
+            TemplatePadding: =0
+            ShowScrollbar: =false
+            AccessibleLabel: ="Minutes"
+          Children:
+            - dfProbeMinutePick:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  X: =3
+                  Y: =3
+                  Width: =64
+                  Height: =46
+                  Text: =Text(ThisItem.Value, "[$-en-US]00")
+                  OnSelect: =Set(dfProbeM, ThisItem.Value)
+                  Size: =14
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Fill: =If(ThisItem.Value = dfProbeM, ColorValue("#08665E"), ColorValue("#F4F7F5"))
+                  Color: =If(ThisItem.Value = dfProbeM, Color.White, ColorValue("#183B3C"))
+                  HoverFill: =ColorValue("#183B3C")
+                  HoverColor: =Color.White
+                  PressedFill: =ColorValue("#183B3C")
+                  PressedColor: =Color.White
+                  BorderThickness: =0
+      - dfProbeMinuteTitle:
+          Control: Label@2.5.1
+          Properties:
+            X: =90
+            Y: =358
+            Width: =140
+            Height: =30
+            Visible: =dfProbeOpen
+            Text: ="Minutes"
+            Color: =ColorValue("#486568")
+            Size: =13
+            PaddingLeft: =0
+      - dfProbeLess:
+          Control: Classic/Button@2.2.0
+          Properties:
+            X: =280
+            Y: =352
+            Width: =110
+            Height: =38
+            Visible: =dfProbeOpen
+            Text: ="− 1 min"
+            OnSelect: =Set(dfProbeM, Mod(dfProbeM + 59, 60))
+            Size: =13
+            Fill: =ColorValue("#DCF0E8")
+            Color: =ColorValue("#08665E")
+            HoverFill: =ColorValue("#183B3C")
+            HoverColor: =Color.White
+            PressedFill: =ColorValue("#183B3C")
+            PressedColor: =Color.White
+            BorderThickness: =0
+      - dfProbeMore:
+          Control: Classic/Button@2.2.0
+          Properties:
+            X: =396
+            Y: =352
+            Width: =110
+            Height: =38
+            Visible: =dfProbeOpen
+            Text: ="+ 1 min"
+            OnSelect: =Set(dfProbeM, Mod(dfProbeM + 1, 60))
+            Size: =13
+            Fill: =ColorValue("#DCF0E8")
+            Color: =ColorValue("#08665E")
+            HoverFill: =ColorValue("#183B3C")
+            HoverColor: =Color.White
+            PressedFill: =ColorValue("#183B3C")
+            PressedColor: =Color.White
+            BorderThickness: =0
+      - dfProbeCancel:
+          Control: Classic/Button@2.2.0
+          Properties:
+            X: =220
+            Y: =520
+            Width: =130
+            Height: =50
+            Visible: =dfProbeOpen
+            Text: ="Cancel"
+            OnSelect: =Set(dfProbeOpen, false)
+            Size: =14
+            Fill: =ColorValue("#F4F7F5")
+            Color: =ColorValue("#486568")
+            HoverFill: =ColorValue("#183B3C")
+            HoverColor: =Color.White
+            PressedFill: =ColorValue("#183B3C")
+            PressedColor: =Color.White
+            BorderThickness: =0
+      - dfProbeSet:
+          Control: Classic/Button@2.2.0
+          Properties:
+            X: =360
+            Y: =520
+            Width: =146
+            Height: =50
+            Visible: =dfProbeOpen
+            Text: ="Set time"
+            OnSelect: |-
+              =Set(dfProbeValue, dfProbePick.Text);
+              Set(dfProbeOpen, false)
+            Size: =14
+            Fill: =ColorValue("#08665E")
+            Color: =Color.White
+            HoverFill: =ColorValue("#183B3C")
+            HoverColor: =Color.White
+            PressedFill: =ColorValue("#183B3C")
+            PressedColor: =Color.White
+            BorderThickness: =0

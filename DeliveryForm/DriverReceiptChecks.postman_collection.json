@@ -1,0 +1,243 @@
+{
+  "info": {
+    "name": "Driver receipt product checks",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "GET requests only. Set bcTenantId, bcEnvironment, bcCompanyId, receiptNo and use the mapped driver's delegated Business Central authorization. Run the whole collection in order. A standalone failure can coexist with a successful expanded receipt."
+  },
+  "variable": [
+    {
+      "key": "bcTenantId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "bcEnvironment",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "bcCompanyId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "receiptNo",
+      "value": "DLV0005",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Check driver API metadata",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/xml"
+          }
+        ],
+        "url": "https://api.businesscentral.dynamics.com/v2.0/{{bcTenantId}}/{{bcEnvironment}}/api/transport/driver/v1.0/$metadata"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "    const xml = pm.response.text();",
+              "    pm.test(\"Metadata declares a products entity set\", () => {",
+              "        pm.expect(/<(?:\\w+:)?EntitySet\\b[^>]*\\bName=[\"']products[\"']/.test(xml)).to.equal(true);",
+              "    });",
+              "    pm.test(\"Metadata declares a products navigation property\", () => {",
+              "        pm.expect(/<(?:\\w+:)?NavigationProperty\\b[^>]*\\bName=[\"']products[\"']/.test(xml)).to.equal(true);",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Resolve receipt number to its GUID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://api.businesscentral.dynamics.com/v2.0/{{bcTenantId}}/{{bcEnvironment}}/api/transport/driver/v1.0/companies({{bcCompanyId}})/deliveryForms?$filter=deliveryFormId%20eq%20%27{{receiptNo}}%27&$select=id,deliveryFormId"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set(\"checkedDeliveryGuid\", \"\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "    const rows = pm.response.json().value;",
+              "    pm.test(\"Exactly one assigned receipt with a GUID\", () => {",
+              "        pm.expect(rows).to.have.lengthOf(1);",
+              "        pm.expect(rows[0].deliveryFormId).to.equal(pm.variables.get(\"receiptNo\"));",
+              "        pm.expect(rows[0].id).to.match(/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i);",
+              "        pm.variables.set(\"checkedDeliveryGuid\", rows[0].id.toLowerCase());",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Read expanded receipt",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://api.businesscentral.dynamics.com/v2.0/{{bcTenantId}}/{{bcEnvironment}}/api/transport/driver/v1.0/companies({{bcCompanyId}})/deliveryForms({{checkedDeliveryGuid}})?$expand=products,stateMiles"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get(\"checkedDeliveryGuid\")) pm.execution.skipRequest();"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "    const body = pm.response.json();",
+              "    const products = body.products;",
+              "    const receipt = pm.variables.get(\"receiptNo\");",
+              "    const guid = pm.variables.get(\"checkedDeliveryGuid\");",
+              "    pm.test(\"Selected receipt and expanded state rows\", () => {",
+              "        pm.expect(String(body.id).toLowerCase()).to.equal(guid);",
+              "        pm.expect(body.deliveryFormId).to.equal(receipt);",
+              "        pm.expect(body.stateMiles).to.be.an(\"array\");",
+              "    });",
+              "    pm.test(\"Product array returned\" + (Array.isArray(products) ? \" (\" + products.length + \" rows)\" : \"\"), () => {",
+              "        pm.expect(products).to.be.an(\"array\");",
+              "        for (const line of products) {",
+              "            pm.expect(line.deliveryFormId).to.equal(receipt);",
+              "            if (guid) pm.expect(String(line.deliveryId).toLowerCase()).to.equal(guid);",
+              "            pm.expect(line.lineNo).to.be.a(\"number\");",
+              "        }",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Read nested products",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://api.businesscentral.dynamics.com/v2.0/{{bcTenantId}}/{{bcEnvironment}}/api/transport/driver/v1.0/companies({{bcCompanyId}})/deliveryForms({{checkedDeliveryGuid}})/products"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get(\"checkedDeliveryGuid\")) pm.execution.skipRequest();"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "    const body = pm.response.json();",
+              "    const products = body.value;",
+              "    const receipt = pm.variables.get(\"receiptNo\");",
+              "    const guid = pm.variables.get(\"checkedDeliveryGuid\");",
+              "    pm.test(\"Product array returned\" + (Array.isArray(products) ? \" (\" + products.length + \" rows)\" : \"\"), () => {",
+              "        pm.expect(products).to.be.an(\"array\");",
+              "        for (const line of products) {",
+              "            pm.expect(line.deliveryFormId).to.equal(receipt);",
+              "            if (guid) pm.expect(String(line.deliveryId).toLowerCase()).to.equal(guid);",
+              "            pm.expect(line.lineNo).to.be.a(\"number\");",
+              "        }",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Read standalone products",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://api.businesscentral.dynamics.com/v2.0/{{bcTenantId}}/{{bcEnvironment}}/api/transport/driver/v1.0/companies({{bcCompanyId}})/products?$filter=deliveryFormId%20eq%20%27{{receiptNo}}%27"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "    const body = pm.response.json();",
+              "    const products = body.value;",
+              "    const receipt = pm.variables.get(\"receiptNo\");",
+              "    const guid = pm.variables.get(\"checkedDeliveryGuid\");",
+              "    pm.test(\"Product array returned\" + (Array.isArray(products) ? \" (\" + products.length + \" rows)\" : \"\"), () => {",
+              "        pm.expect(products).to.be.an(\"array\");",
+              "        for (const line of products) {",
+              "            pm.expect(line.deliveryFormId).to.equal(receipt);",
+              "            if (guid) pm.expect(String(line.deliveryId).toLowerCase()).to.equal(guid);",
+              "            pm.expect(line.lineNo).to.be.a(\"number\");",
+              "        }",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+If(
+    IsBlank(dfSelectedDeliveryId),
+    Notify("Open a receipt before saving a draft.", NotificationType.Error),
+    RemoveIf(colDfDrafts, receiptKey = dfSelectedDeliveryId);
+    Collect(colDfDrafts, {
+        receiptKey: dfSelectedDeliveryId,
+        driverKey: dfLoad.driverId,
+        loadKey: dfLoad.id,
+        sourceStatus: dfStatus,
+        Trailer: TrimEnds(dfTrailer.Text),
+        Hauler: TrimEnds(dfHauler.Text),
+        TripDate: TrimEnds(dfTripDate.Text),
+        WaitMins: TrimEnds(dfWaitMins.Text),
+        StartTime: TrimEnds(dfStartTime.Text),
+        EndTime: TrimEnds(dfEndTime.Text),
+        StartMiles: TrimEnds(dfStartMiles.Text),
+        ArrivalMiles: TrimEnds(dfArrivalMiles.Text),
+        ReasonText: TrimEnds(dfReasonText.Text),
+        State1: Upper(TrimEnds(dfState1.Text)),
+        Miles1: TrimEnds(dfMiles1.Text),
+        State2: Upper(TrimEnds(dfState2.Text)),
+        Miles2: TrimEnds(dfMiles2.Text),
+        State3: Upper(TrimEnds(dfState3.Text)),
+        Miles3: TrimEnds(dfMiles3.Text),
+        State4: Upper(TrimEnds(dfState4.Text)),
+        Miles4: TrimEnds(dfMiles4.Text),
+        Tract: TrimEnds(dfTract.Text),
+        Cutter: TrimEnds(dfCutter.Text),
+        Bales: TrimEnds(dfBales.Text),
+        Ticket: If(dfUnweighed.Value, "", TrimEnds(dfTicket.Text)),
+        ScalePlace: If(dfUnweighed.Value, "", TrimEnds(dfScalePlace.Text)),
+        Gross: If(dfUnweighed.Value, "", TrimEnds(dfGross.Text)),
+        Tare: If(dfUnweighed.Value, "", TrimEnds(dfTare.Text)),
+        Recipient: TrimEnds(dfRecipient.Text),
+        FarmNumber: TrimEnds(dfFarmNumber.Text),
+        HouseNumber: TrimEnds(dfHouseNumber.Text),
+        Shop: dfShop.Value,
+        Fuel: dfFuel.Value,
+        EmptyReturn: dfEmptyReturn.Value,
+        Other: dfOther.Value,
+        Unweighed: dfUnweighed.Value
+    });
+    Set(dfView, "Receipts");
+    Notify("Draft kept until you close the app. Business Central has not been updated.", NotificationType.Information)
+)

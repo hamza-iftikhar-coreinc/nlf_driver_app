@@ -1,0 +1,140 @@
+- dfList:
+    Control: Gallery@2.15.0
+    Variant: Vertical
+    Properties:
+      LoadingSpinner: =LoadingSpinner.None
+      X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 26 / 1280, 30 / 640)
+      Y: =dfReceipt.Height * If(dfReceipt.Width >= dfReceipt.Height, 158 / 768, 224 / 1136)
+      Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 1228 / 1280, 580 / 640)
+      Height: =dfReceipt.Height * If(dfReceipt.Width >= dfReceipt.Height, 493 / 768, 703 / 1136)
+      Visible: =dfView = "Receipts"
+      Items: =colDfForms
+      TemplateSize: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 156, 224) / 16
+      TemplatePadding: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 4, 4) / 16
+      ShowScrollbar: =true
+      AccessibleLabel: ="Delivery forms for " & dfLoad.loadFormId
+    Children:
+      - dfRowBackground:
+          Control: Label@2.5.1
+          Properties:
+            X: =0
+            Y: =0
+            Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 1212 / 1280, 566 / 640)
+            Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 147, 213) / 16
+            Text: =""
+            Fill: =Color.White
+            PaddingTop: =0
+            PaddingBottom: =0
+      - dfRowID:
+          Control: Label@2.5.1
+          Properties:
+            X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 22 / 1280, 18 / 640)
+            Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 18, 10) / 16
+            Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 234 / 1280, 300 / 640)
+            Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 46, 51) / 16
+            Text: =ThisItem.deliveryFormId
+            Size: =dfBrand.Size * 1.0625
+            Color: =ColorValue("#08665E")
+            FontWeight: =FontWeight.Semibold
+            PaddingTop: =0
+            PaddingBottom: =0
+      - dfRowStatus:
+          Control: Label@2.5.1
+          Properties:
+            X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 22 / 1280, 545 / 640) - If(dfReceipt.Width >= dfReceipt.Height, 0, Self.Width)
+            Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 74, 15) / 16
+            Width: =dfBrand.Size * 10
+            Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 44, 42) / 16
+            Text: =Substitute(Substitute(Text(ThisItem.status), "_x0020_", " "), "_", " ")
+            Align: =Align.Center
+            Color: =ColorValue("#183B3C")
+            Fill: =If(Self.Text = "In Progress", ColorValue("#FFE8BC"), ColorValue("#DCF0E8"))
+            Size: =dfBrand.Size * 0.9375
+            FontWeight: =FontWeight.Semibold
+            PaddingTop: =0
+            PaddingBottom: =0
+      - dfRowTitle:
+          Control: Label@2.5.1
+          Properties:
+            X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 290 / 1280, 18 / 640)
+            Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 16, 62) / 16
+            Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 642 / 1280, 530 / 640)
+            Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 53, 54) / 16
+            Text: =Coalesce(ThisItem.customerName, ThisItem.customerNo, ThisItem.deliveredTo, "Delivery receipt")
+            Size: =dfBrand.Size * 1.3125
+            Color: =ColorValue("#183B3C")
+            FontWeight: =FontWeight.Semibold
+            Wrap: =false
+            PaddingTop: =0
+            PaddingBottom: =0
+      - dfRowDetail:
+          Control: Label@2.5.1
+          Properties:
+            X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 290 / 1280, 18 / 640)
+            Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 71, 118) / 16
+            Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 642 / 1280, If(dfLook.Visible, 270, 348) / 640)
+            Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 65, 80) / 16
+            Text: =Coalesce(ThisItem.farmName, ThisItem.deliveredTo, ThisItem.deliveryAddress) & If(IsBlank(ThisItem.receiptDate), "", If(dfReceipt.Width >= dfReceipt.Height, "   /   ", Char(10)) & Text(DateValue(Text(ThisItem.receiptDate)), "[$-en-US]mmm d, yyyy"))
+            Size: =dfBrand.Size
+            Color: =ColorValue("#486568")
+            PaddingTop: =0
+            PaddingBottom: =0
+      - dfOpen:
+          Control: Classic/Button@2.2.0
+          Properties:
+            X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 1181 / 1280, 545 / 640) - Self.Width
+            Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 47, 124) / 16
+            Width: =dfBrand.Size * 10.5
+            Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 53, 68) / 16
+            Text: =If(ThisItem.detailsInitialized, Switch(dfRowStatus.Text, "Pending", "Start", "In Progress", "Continue", "View"), "View")
+            DisplayMode: =If(dfBusy, DisplayMode.Disabled, DisplayMode.Edit)
+            OnSelect: |-
+              =If(
+                  IsBlank(dfLoad.id) || IsBlank(ThisItem.id) || IsBlank(ThisItem.deliveryFormId) || ThisItem.loadFormId <> dfLoad.loadFormId,
+                  Notify("Choose a delivery form from the current load.", NotificationType.Warning),
+                  Set(dfSelectedLoadId, dfLoad.id);
+                  Set(dfSelectedDeliveryId, ThisItem.id);
+                  Set(dfSelectedNo, ThisItem.deliveryFormId);
+                  If(
+                      ThisItem.detailsInitialized && dfRowStatus.Text = "Pending",
+                      Set(dfAsk, "Start"),
+                      Set(dfBusy, true);
+                      Select(dfLoader)
+                  )
+              )
+            Size: =dfBrand.Size * 1.125
+            Color: =Color.White
+            Fill: =ColorValue("#08665E")
+            BorderThickness: =0
+            PaddingTop: =0
+            PaddingBottom: =0
+      - dfLook:
+          Control: Classic/Button@2.2.0
+          Properties:
+            X: =dfOpen.X - Self.Width - dfBrand.Size * 0.6
+            Y: =dfOpen.Y
+            Width: =dfBrand.Size * 6.5
+            Height: =dfOpen.Height
+            Visible: =ThisItem.detailsInitialized && dfRowStatus.Text = "Pending"
+            Text: ="View"
+            DisplayMode: =If(dfBusy, DisplayMode.Disabled, DisplayMode.Edit)
+            OnSelect: |-
+              =If(
+                  IsBlank(dfLoad.id) || IsBlank(ThisItem.id) || IsBlank(ThisItem.deliveryFormId) || ThisItem.loadFormId <> dfLoad.loadFormId,
+                  Notify("Choose a delivery form from the current load.", NotificationType.Warning),
+                  Set(dfSelectedLoadId, dfLoad.id);
+                  Set(dfSelectedDeliveryId, ThisItem.id);
+                  Set(dfSelectedNo, ThisItem.deliveryFormId);
+                  Set(dfBusy, true);
+                  Select(dfLoader)
+              )
+            Size: =dfBrand.Size * 1.125
+            Color: =ColorValue("#08665E")
+            Fill: =ColorValue("#DCF0E8")
+            HoverFill: =ColorValue("#183B3C")
+            HoverColor: =Color.White
+            PressedFill: =ColorValue("#183B3C")
+            PressedColor: =Color.White
+            BorderThickness: =0
+            PaddingTop: =0
+            PaddingBottom: =0
