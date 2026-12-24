@@ -2454,7 +2454,7 @@
                               HoverFill: =ColorValue("#DCEBE6")
                               BorderColor: =ColorValue("#ACC6BF")
                               BorderThickness: =1
-                              PaddingLeft: =dfBrand.Size * 0.75
+                              PaddingLeft: =Max(dfBrand.Size * 0.75, Self.Width / 2 - Len(Coalesce(ThisItem.unitOfMeasureCode, "—")) * Self.Size * 0.4)
                               PaddingTop: =0
                               PaddingBottom: =0
                               DisplayMode: =If(!dfCanEdit, DisplayMode.View, DisplayMode.Edit)
