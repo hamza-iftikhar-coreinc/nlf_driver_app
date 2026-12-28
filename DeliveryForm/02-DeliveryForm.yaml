@@ -587,8 +587,8 @@
                   AlignInContainer: =AlignInContainer.Stretch
                   FillPortions: =0
                   LayoutMinWidth: =0
-                  LayoutMinHeight: =If(dfTruckClosed, dfBrand.Size * 66 / 16, dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 370, 664) + dfTruckGap * 2) / 16)
-                  Height: =If(dfTruckClosed, dfBrand.Size * 66 / 16, dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 370, 664) + dfTruckGap * 2) / 16)
+                  LayoutMinHeight: =If(dfTruckClosed, dfBrand.Size * 66 / 16, dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 370, 562) + dfTruckGap * 2) / 16)
+                  Height: =If(dfTruckClosed, dfBrand.Size * 66 / 16, dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 370, 562) + dfTruckGap * 2) / 16)
                   Fill: =Color.White
                 Children:
                   - dfToggleTruck:
@@ -717,47 +717,11 @@
                         PaddingBottom: =0
                         DisplayMode: =If(!dfCanEdit, DisplayMode.View, DisplayMode.Edit)
                         MaxLength: =50
-                  - dfHaulerTitle:
-                      Control: Label@2.5.1
-                      Properties:
-                        X: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 30 / 1280, 30 / 640)
-                        Y: =dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 270, 282) + If(dfReceipt.Width >= dfReceipt.Height, 2, 0) * dfTruckGap) / 16
-                        Width: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 580 / 1280, 580 / 640)
-                        Height: =dfBrand.Size * 32 / 16
-                        Visible: =!dfTruckClosed
-                        Text: ="Outside hauler name"
-                        Size: =dfBrand.Size
-                        Color: =ColorValue("#486568")
-                        PaddingLeft: =0
-                        FontWeight: =FontWeight.Semibold
-                        PaddingTop: =0
-                        PaddingBottom: =0
-                  - dfHauler:
-                      Control: Classic/TextInput@2.3.2
-                      Properties:
-                        X: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 30 / 1280, 30 / 640)
-                        Y: =dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 306, 318) + If(dfReceipt.Width >= dfReceipt.Height, 2, 0) * dfTruckGap) / 16
-                        Width: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 580 / 1280, 580 / 640)
-                        Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 48, 54) / 16
-                        Visible: =!dfTruckClosed
-                        Default: =dfCurrent.Hauler
-                        HintText: ="If applicable"
-                        AccessibleLabel: ="Outside hauler name"
-                        Size: =dfBrand.Size * 1.125
-                        Color: =ColorValue("#183B3C")
-                        Fill: =Color.White
-                        BorderColor: =ColorValue("#ACC6BF")
-                        BorderThickness: =1
-                        PaddingLeft: =dfBrand.Size * 0.75
-                        PaddingTop: =0
-                        PaddingBottom: =0
-                        DisplayMode: =If(!dfCanEdit, DisplayMode.View, DisplayMode.Edit)
-                        MaxLength: =100
                   - dfTripDateTitle:
                       Control: Label@2.5.1
                       Properties:
                         X: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 670 / 1280, 30 / 640)
-                        Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 78, 384) / 16
+                        Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 78, 282) / 16
                         Width: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 276 / 1280, 276 / 640)
                         Height: =dfBrand.Size * 32 / 16
                         Visible: =!dfTruckClosed
@@ -772,7 +736,7 @@
                       Control: Classic/DatePicker@2.6.0
                       Properties:
                         X: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 670 / 1280, 30 / 640)
-                        Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 114, 420) / 16
+                        Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 114, 318) / 16
                         Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 48, 54) / 16
                         Visible: =!dfTruckClosed
                         Width: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 276 / 1280, 276 / 640)
@@ -797,7 +761,7 @@
                       Control: Label@2.5.1
                       Properties:
                         X: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 670 / 1280, 30 / 640)
-                        Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 162, 474) / 16
+                        Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 162, 372) / 16
                         Width: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 276 / 1280, 276 / 640)
                         Height: =dfBrand.Size * 28 / 16
                         Visible: =!dfTruckClosed && !IsBlank(Self.Text)
@@ -822,7 +786,7 @@
                       Control: Label@2.5.1
                       Properties:
                         X: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 975 / 1280, 335 / 640)
-                        Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 78, 384) / 16
+                        Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 78, 282) / 16
                         Width: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 275 / 1280, 275 / 640)
                         Height: =dfBrand.Size * 32 / 16
                         Visible: =!dfTruckClosed
@@ -837,7 +801,7 @@
                       Control: Classic/TextInput@2.3.2
                       Properties:
                         X: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 975 / 1280, 335 / 640)
-                        Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 114, 420) / 16
+                        Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 114, 318) / 16
                         Width: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 275 / 1280, 275 / 640)
                         Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 48, 54) / 16
                         Visible: =!dfTruckClosed
@@ -858,7 +822,7 @@
                       Control: Label@2.5.1
                       Properties:
                         X: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 975 / 1280, 335 / 640)
-                        Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 162, 474) / 16
+                        Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 162, 372) / 16
                         Width: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 275 / 1280, 275 / 640)
                         Height: =dfBrand.Size * 28 / 16
                         Visible: =!dfTruckClosed && !IsBlank(Self.Text)
@@ -874,7 +838,7 @@
                       Control: Label@2.5.1
                       Properties:
                         X: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 670 / 1280, 30 / 640)
-                        Y: =dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 174, 486) + dfTruckGap) / 16
+                        Y: =dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 174, 384) + dfTruckGap) / 16
                         Width: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 276 / 1280, 276 / 640)
                         Height: =dfBrand.Size * 32 / 16
                         Visible: =!dfTruckClosed
@@ -889,7 +853,7 @@
                       Control: Classic/Button@2.2.0
                       Properties:
                         X: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 670 / 1280, 30 / 640)
-                        Y: =dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 210, 522) + dfTruckGap) / 16
+                        Y: =dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 210, 420) + dfTruckGap) / 16
                         Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 48, 54) / 16
                         Visible: =!dfTruckClosed
                         Width: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 276 / 1280, 276 / 640)
@@ -918,7 +882,7 @@
                       Control: Label@2.5.1
                       Properties:
                         X: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 670 / 1280, 30 / 640)
-                        Y: =dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 258, 576) + dfTruckGap) / 16
+                        Y: =dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 258, 474) + dfTruckGap) / 16
                         Width: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 276 / 1280, 276 / 640)
                         Height: =dfBrand.Size * 28 / 16
                         Visible: =!dfTruckClosed && !IsBlank(Self.Text)
@@ -943,7 +907,7 @@
                       Control: Label@2.5.1
                       Properties:
                         X: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 975 / 1280, 335 / 640)
-                        Y: =dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 174, 486) + dfTruckGap) / 16
+                        Y: =dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 174, 384) + dfTruckGap) / 16
                         Width: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 275 / 1280, 275 / 640)
                         Height: =dfBrand.Size * 32 / 16
                         Visible: =!dfTruckClosed
@@ -958,7 +922,7 @@
                       Control: Classic/Button@2.2.0
                       Properties:
                         X: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 975 / 1280, 335 / 640)
-                        Y: =dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 210, 522) + dfTruckGap) / 16
+                        Y: =dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 210, 420) + dfTruckGap) / 16
                         Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 48, 54) / 16
                         Visible: =!dfTruckClosed
                         Width: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 275 / 1280, 275 / 640)
@@ -987,7 +951,7 @@
                       Control: Label@2.5.1
                       Properties:
                         X: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 975 / 1280, 335 / 640)
-                        Y: =dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 258, 576) + dfTruckGap) / 16
+                        Y: =dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 258, 474) + dfTruckGap) / 16
                         Width: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 275 / 1280, 275 / 640)
                         Height: =dfBrand.Size * 28 / 16
                         Visible: =!dfTruckClosed && !IsBlank(Self.Text)
@@ -1012,7 +976,7 @@
                       Control: Label@2.5.1
                       Properties:
                         X: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 670 / 1280, 30 / 640)
-                        Y: =dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 270, 588) + dfTruckGap * 2) / 16
+                        Y: =dfBrand.Size * (If(dfReceipt.Width >= dfReceipt.Height, 270, 486) + dfTruckGap * 2) / 16
                         Width: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 580 / 1280, 580 / 640)
                         Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 84, 60) / 16
                         Visible: =!dfTruckClosed
@@ -2950,7 +2914,6 @@
                                       PrevMiles: If(Coalesce(h.previousLoadOdometer, 0) = 0, "", If(Mod(h.previousLoadOdometer, 1) = 0, Text(h.previousLoadOdometer, "[$-en-US]0", "en-US"), Text(h.previousLoadOdometer, "[$-en-US]0.#####", "en-US"))),
                                       pickupLocation: h.pickupFrom,
                                       Trailer: h.trailerNo,
-                                      Hauler: h.outsideHaulerName,
                                       TripDate: If(IsBlank(h.receiptDate) || Left(Text(h.receiptDate), 4) = "0001", "", Text(DateValue(Text(h.receiptDate)), "[$-en-US]yyyy-mm-dd")),
                                       WaitMins: If(IsBlank(h.waitTimeMinutes), "", If(Mod(h.waitTimeMinutes, 1) = 0, Text(h.waitTimeMinutes, "[$-en-US]0", "en-US"), Text(h.waitTimeMinutes, "[$-en-US]0.#####", "en-US"))),
                                       StartTime: If(IsBlank(h.timeStart) || Left(Text(h.timeStart), 8) = "00:00:00", "", IfError(Text(TimeValue(Text(h.timeStart)), "[$-en-US]hh:mm"), "") = "00:00", "", IfError(Text(TimeValue(Text(h.timeStart)), "[$-en-US]hh:mm"), Left(Text(h.timeStart), 5))),
@@ -3000,7 +2963,6 @@
                           Set(dfProductsClosed, false);
                           Set(dfReviewClosed, false);
                           Reset(dfTrailer);
-                          Reset(dfHauler);
                           Reset(dfTripDate);
                           Reset(dfWaitMins);
                           Reset(dfPrev);
@@ -3192,7 +3154,6 @@
                       // Blank dates and times are left out, because the API rejects empty ones.
                       Set(dfReceiptJson, JSON({
                           trailerNo: TrimEnds(dfTrailer.Text),
-                          outsideHaulerName: TrimEnds(dfHauler.Text),
                           waitTimeMinutes: Coalesce(Value(TrimEnds(dfWaitMins.Text), "en-US"), 0),
                           previousLoadOdometer: Coalesce(Value(TrimEnds(dfPrev.Text), "en-US"), 0),
                           odometerStart: Coalesce(Value(TrimEnds(dfStartMiles.Text), "en-US"), 0),

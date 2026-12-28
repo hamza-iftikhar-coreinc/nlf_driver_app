@@ -76,7 +76,6 @@ If(
                         PrevMiles: If(Coalesce(h.previousLoadOdometer, 0) = 0, "", If(Mod(h.previousLoadOdometer, 1) = 0, Text(h.previousLoadOdometer, "[$-en-US]0", "en-US"), Text(h.previousLoadOdometer, "[$-en-US]0.#####", "en-US"))),
                         pickupLocation: h.pickupFrom,
                         Trailer: h.trailerNo,
-                        Hauler: h.outsideHaulerName,
                         TripDate: If(IsBlank(h.receiptDate) || Left(Text(h.receiptDate), 4) = "0001", "", Text(DateValue(Text(h.receiptDate)), "[$-en-US]yyyy-mm-dd")),
                         WaitMins: If(IsBlank(h.waitTimeMinutes), "", If(Mod(h.waitTimeMinutes, 1) = 0, Text(h.waitTimeMinutes, "[$-en-US]0", "en-US"), Text(h.waitTimeMinutes, "[$-en-US]0.#####", "en-US"))),
                         StartTime: If(IsBlank(h.timeStart) || Left(Text(h.timeStart), 8) = "00:00:00", "", IfError(Text(TimeValue(Text(h.timeStart)), "[$-en-US]hh:mm"), "") = "00:00", "", IfError(Text(TimeValue(Text(h.timeStart)), "[$-en-US]hh:mm"), Left(Text(h.timeStart), 5))),
@@ -126,7 +125,6 @@ If(
             Set(dfProductsClosed, false);
             Set(dfReviewClosed, false);
             Reset(dfTrailer);
-            Reset(dfHauler);
             Reset(dfTripDate);
             Reset(dfWaitMins);
             Reset(dfPrev);

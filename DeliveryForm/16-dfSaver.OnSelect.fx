@@ -149,7 +149,6 @@ If(
         // Blank dates and times are left out, because the API rejects empty ones.
         Set(dfReceiptJson, JSON({
             trailerNo: TrimEnds(dfTrailer.Text),
-            outsideHaulerName: TrimEnds(dfHauler.Text),
             waitTimeMinutes: Coalesce(Value(TrimEnds(dfWaitMins.Text), "en-US"), 0),
             previousLoadOdometer: Coalesce(Value(TrimEnds(dfPrev.Text), "en-US"), 0),
             odometerStart: Coalesce(Value(TrimEnds(dfStartMiles.Text), "en-US"), 0),

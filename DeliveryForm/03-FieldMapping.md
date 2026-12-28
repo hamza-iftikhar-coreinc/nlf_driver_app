@@ -22,7 +22,7 @@ The driver API guide defines `GET /deliveryForms({deliveryId})?$expand=products,
 | Section | Power Apps controls | Business Central values |
 | --- | --- | --- |
 | Header | `dfBrand`, `dfTitle`, `dfSubtitle`, `dfMode` | `loadFormId` in the Delivery Forms title, `status` and `detailsInitialized` for Editing / Read only. `companyName` is no longer displayed. |
-| Driver and truck | `dfDriver`, `dfVehicle`, `dfTrailer`, `dfHauler` | `driverName` or `driverId`, `vehicleNo` or load `truckNo`, `trailerNo`, `outsideHaulerName` |
+| Driver and truck | `dfDriver`, `dfVehicle`, `dfTrailer` | `driverName` or `driverId`, `vehicleNo` or load `truckNo`, `trailerNo` |
 | Time | `dfTripDate`, `dfStartPick`, `dfEndPick` (both open the `dfTimeCard` picker), `dfWaitMins` | `receiptDate`, `timeStart`, `timeEnd`, `waitTimeMinutes`. Hidden labels `dfTripDateText`, `dfStartTime` and `dfEndTime` hold the values to send. |
 | Miles | `dfPrev`, `dfStartMiles`, `dfArrivalMiles`, `dfGap`, `dfTrip` | `previousLoadOdometer`, `odometerStart`, `odometerAtDelivery`, `milesSinceLastLoad`, `totalMiles`. The driver can enter `dfPrev`; an empty box is saved as 0. Read-only forms display stored totals. Open forms recalculate them. Zero readings represent missing entries. |
 | Reasons | `dfShop`, `dfFuel`, `dfEmptyReturn`, `dfOther`, `dfReasonText` | `milesReasonShop`, `milesReasonFuel`, `milesReasonEmptyReturn`, `milesReasonOther`. The last field contains text. |
