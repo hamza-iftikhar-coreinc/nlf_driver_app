@@ -16,7 +16,7 @@
             Width: =Parent.Width
             Height: =dfReceipt.Height * If(dfReceipt.Width >= dfReceipt.Height, 56 / 768, 64 / 1136)
             Visible: =true
-            Text: =If(dfView = "Receipt", Coalesce(dfHeader.companyName, "Delivery receipt"), "DRIVER    /    DELIVERIES")
+            Text: =""
             Size: =If(Self.Width >= dfReceipt.Height, Min(Self.Width / 80, dfReceipt.Height / 48) * 0.65, Min(Self.Width / 40, dfReceipt.Height / 71) * 0.78)
             Color: =Color.White
             PaddingRight: =Parent.Width - dfMode.X
@@ -69,11 +69,11 @@
           Properties:
             X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 30 / 1280, 30 / 640)
             Y: =dfReceipt.Height * If(dfReceipt.Width >= dfReceipt.Height, 68 / 768, 82 / 1136)
-            Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 580 / 1280, 580 / 640)
+            Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, If(dfView = "Receipts", 1220, 580) / 1280, 580 / 640)
             Height: =dfReceipt.Height * If(dfReceipt.Width >= dfReceipt.Height, 68 / 768, 68 / 1136)
             Visible: =true
-            Text: =Switch(dfView, "Loads", "My loads", "Receipts", "Delivery forms", "Delivery receipt")
-            Size: =dfBrand.Size * 1.875
+            Text: =Switch(dfView, "Loads", "My loads", "Receipts", "Delivery Forms in Load Form - " & dfLoad.loadFormId, "Delivery receipt")
+            Size: =dfBrand.Size * If(dfView = "Receipts" && dfReceipt.Width < dfReceipt.Height, 1.6, 1.875)
             Color: =ColorValue("#183B3C")
             PaddingLeft: =0
             FontWeight: =FontWeight.Semibold
@@ -86,8 +86,8 @@
             Y: =dfReceipt.Height * If(dfReceipt.Width >= dfReceipt.Height, 78 / 768, 150 / 1136)
             Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 620 / 1280, 580 / 640)
             Height: =dfReceipt.Height * If(dfReceipt.Width >= dfReceipt.Height, 48 / 768, 47 / 1136)
-            Visible: =true
-            Text: =Switch(dfView, "Loads", "Select an assigned load to view its receipts.", "Receipts", dfLoad.loadFormId & "   /   " & dfLoad.truckNo, dfCurrent.deliveryFormId & "   /   " & dfLoad.loadFormId & "   /   " & dfStatus)
+            Visible: =dfView = "Loads"
+            Text: ="Select an assigned load to view its receipts."
             Size: =dfBrand.Size * 1.0625
             Color: =ColorValue("#486568")
             PaddingLeft: =0
@@ -120,7 +120,7 @@
             Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 1228 / 1280, 580 / 640)
             Height: =dfReceipt.Height * If(dfReceipt.Width >= dfReceipt.Height, 493 / 768, 703 / 1136)
             Visible: =dfView = "Loads"
-            Items: ='driverLoads (transport/driver/v1.0)'
+            Items: =SortByColumns('driverLoads (transport/driver/v1.0)', "loadDate", SortOrder.Descending, "loadFormId", SortOrder.Descending)
             TemplateSize: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 156, 224) / 16
             TemplatePadding: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 4, 4) / 16
             ShowScrollbar: =true
@@ -141,8 +141,8 @@
                 Control: Label@2.5.1
                 Properties:
                   X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 22 / 1280, 18 / 640)
-                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 18, 10) / 16
-                  Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 234 / 1280, 300 / 640)
+                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 51, 10) / 16
+                  Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 100 / 1280, 300 / 640)
                   Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 46, 51) / 16
                   Text: =ThisItem.loadFormId
                   Size: =dfBrand.Size * 1.0625
@@ -153,8 +153,8 @@
             - dfLoadRowStatus:
                 Control: Label@2.5.1
                 Properties:
-                  X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 22 / 1280, 545 / 640) - If(dfReceipt.Width >= dfReceipt.Height, 0, Self.Width)
-                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 74, 15) / 16
+                  X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 130 / 1280, 545 / 640) - If(dfReceipt.Width >= dfReceipt.Height, 0, Self.Width)
+                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 52, 15) / 16
                   Width: =dfBrand.Size * 10
                   Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 44, 42) / 16
                   Text: =Substitute(Substitute(Text(ThisItem.status), "_x0020_", " "), "_", " ")
@@ -169,11 +169,12 @@
                 Control: Label@2.5.1
                 Properties:
                   X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 290 / 1280, 18 / 640)
-                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 16, 62) / 16
-                  Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 642 / 1280, 530 / 640)
-                  Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 53, 54) / 16
-                  Text: ="Truck " & ThisItem.truckNo
-                  Size: =dfBrand.Size * 1.3125
+                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 16, 56) / 16
+                  Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 205 / 1280, 530 / 640)
+                  Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 53, 46) / 16
+                  Text: |-
+                    ="Truck number: " & Coalesce(ThisItem.truckNo, "—")
+                  Size: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 1.125, 1.25)
                   Color: =ColorValue("#183B3C")
                   FontWeight: =FontWeight.Semibold
                   Wrap: =false
@@ -183,12 +184,75 @@
                 Control: Label@2.5.1
                 Properties:
                   X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 290 / 1280, 18 / 640)
-                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 71, 118) / 16
-                  Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 642 / 1280, 348 / 640)
-                  Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 65, 80) / 16
-                  Text: =If(IsBlank(ThisItem.loadDate), "", Text(DateValue(Text(ThisItem.loadDate)), "[$-en-US]mmm d, yyyy"))
+                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 71, 102) / 16
+                  Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 205 / 1280, 348 / 640)
+                  Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 65, 34) / 16
+                  Text: |-
+                    ="Driver name: " & Coalesce(TrimEnds(ThisItem.driverName), "—")
                   Size: =dfBrand.Size
                   Color: =ColorValue("#486568")
+                  FontWeight: =FontWeight.Normal
+                  Wrap: =false
+                  PaddingTop: =0
+                  PaddingBottom: =0
+            - dfLoadRowCountTitle:
+                Control: Label@2.5.1
+                Properties:
+                  X: =dfReceipt.Width * 500 / 1280
+                  Y: =dfBrand.Size * 16 / 16
+                  Width: =dfReceipt.Width * 200 / 1280
+                  Height: =dfBrand.Size * 53 / 16
+                  Visible: =dfReceipt.Width >= dfReceipt.Height
+                  Text: ="Number of deliveries"
+                  Size: =dfBrand.Size
+                  Color: =ColorValue("#486568")
+                  FontWeight: =FontWeight.Normal
+                  Wrap: =false
+                  PaddingTop: =0
+                  PaddingBottom: =0
+            - dfLoadRowCount:
+                Control: Label@2.5.1
+                Properties:
+                  X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 500 / 1280, 18 / 640)
+                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 71, 136) / 16
+                  Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 200 / 1280, 348 / 640)
+                  Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 65, 34) / 16
+                  Text: |-
+                    =If(dfReceipt.Width >= dfReceipt.Height, "", "Number of deliveries: ") & Coalesce(ThisItem.deliveryFormCount, 0)
+                  Size: =If(dfReceipt.Width >= dfReceipt.Height, dfBrand.Size * 1.125, dfBrand.Size)
+                  Color: =If(dfReceipt.Width >= dfReceipt.Height, ColorValue("#183B3C"), ColorValue("#486568"))
+                  FontWeight: =If(dfReceipt.Width >= dfReceipt.Height, FontWeight.Semibold, FontWeight.Normal)
+                  Wrap: =false
+                  PaddingTop: =0
+                  PaddingBottom: =0
+            - dfLoadRowDateTitle:
+                Control: Label@2.5.1
+                Properties:
+                  X: =dfReceipt.Width * 750 / 1280
+                  Y: =dfBrand.Size * 16 / 16
+                  Width: =dfReceipt.Width * 200 / 1280
+                  Height: =dfBrand.Size * 53 / 16
+                  Visible: =dfReceipt.Width >= dfReceipt.Height
+                  Text: ="Load date"
+                  Size: =dfBrand.Size
+                  Color: =ColorValue("#486568")
+                  FontWeight: =FontWeight.Normal
+                  Wrap: =false
+                  PaddingTop: =0
+                  PaddingBottom: =0
+            - dfLoadRowDate:
+                Control: Label@2.5.1
+                Properties:
+                  X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 750 / 1280, 18 / 640)
+                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 71, 170) / 16
+                  Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 200 / 1280, 348 / 640)
+                  Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 65, 34) / 16
+                  Text: |-
+                    =If(dfReceipt.Width >= dfReceipt.Height, "", "Load date: ") & If(IsBlank(ThisItem.loadDate), "—", Text(DateValue(Text(ThisItem.loadDate)), "[$-en-US]mmm d, yyyy"))
+                  Size: =If(dfReceipt.Width >= dfReceipt.Height, dfBrand.Size * 1.125, dfBrand.Size)
+                  Color: =If(dfReceipt.Width >= dfReceipt.Height, ColorValue("#183B3C"), ColorValue("#486568"))
+                  FontWeight: =If(dfReceipt.Width >= dfReceipt.Height, FontWeight.Semibold, FontWeight.Normal)
+                  Wrap: =false
                   PaddingTop: =0
                   PaddingBottom: =0
             - dfLoadOpen:
@@ -232,7 +296,7 @@
             Height: =dfReceipt.Height * If(dfReceipt.Width >= dfReceipt.Height, 493 / 768, 703 / 1136)
             Visible: =dfView = "Receipts"
             Items: =colDfForms
-            TemplateSize: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 156, 224) / 16
+            TemplateSize: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 156, 294) / 16
             TemplatePadding: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 4, 4) / 16
             ShowScrollbar: =true
             AccessibleLabel: ="Delivery forms for " & dfLoad.loadFormId
@@ -243,7 +307,7 @@
                   X: =0
                   Y: =0
                   Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 1212 / 1280, 566 / 640)
-                  Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 147, 213) / 16
+                  Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 147, 283) / 16
                   Text: =""
                   Fill: =Color.White
                   PaddingTop: =0
@@ -252,8 +316,8 @@
                 Control: Label@2.5.1
                 Properties:
                   X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 22 / 1280, 18 / 640)
-                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 18, 10) / 16
-                  Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 234 / 1280, 300 / 640)
+                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 51, 10) / 16
+                  Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 100 / 1280, 300 / 640)
                   Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 46, 51) / 16
                   Text: =ThisItem.deliveryFormId
                   Size: =dfBrand.Size * 1.0625
@@ -264,8 +328,8 @@
             - dfRowStatus:
                 Control: Label@2.5.1
                 Properties:
-                  X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 22 / 1280, 545 / 640) - If(dfReceipt.Width >= dfReceipt.Height, 0, Self.Width)
-                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 74, 15) / 16
+                  X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 130 / 1280, 545 / 640) - If(dfReceipt.Width >= dfReceipt.Height, 0, Self.Width)
+                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 52, 15) / 16
                   Width: =dfBrand.Size * 10
                   Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 44, 42) / 16
                   Text: =Substitute(Substitute(Text(ThisItem.status), "_x0020_", " "), "_", " ")
@@ -279,34 +343,131 @@
             - dfRowTitle:
                 Control: Label@2.5.1
                 Properties:
-                  X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 290 / 1280, 18 / 640)
-                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 16, 62) / 16
-                  Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 642 / 1280, 530 / 640)
-                  Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 53, 54) / 16
-                  Text: =Coalesce(ThisItem.customerName, ThisItem.customerNo, ThisItem.deliveredTo, "Delivery receipt")
-                  Size: =dfBrand.Size * 1.3125
+                  X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 245 / 1280, 18 / 640)
+                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 16, 56) / 16
+                  Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 220 / 1280, 530 / 640)
+                  Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 53, 46) / 16
+                  Text: |-
+                    ="Customer: " & Coalesce(ThisItem.customerName, ThisItem.customerNo, "—")
+                  Size: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 1.0625, 1.25)
                   Color: =ColorValue("#183B3C")
                   FontWeight: =FontWeight.Semibold
                   Wrap: =false
+                  Tooltip: =Self.Text
                   PaddingTop: =0
                   PaddingBottom: =0
             - dfRowDetail:
                 Control: Label@2.5.1
                 Properties:
-                  X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 290 / 1280, 18 / 640)
-                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 71, 118) / 16
-                  Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 642 / 1280, If(dfLook.Visible, 270, 348) / 640)
-                  Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 65, 80) / 16
-                  Text: =Coalesce(ThisItem.farmName, ThisItem.deliveredTo, ThisItem.deliveryAddress) & If(IsBlank(ThisItem.receiptDate), "", If(dfReceipt.Width >= dfReceipt.Height, "   /   ", Char(10)) & Text(DateValue(Text(ThisItem.receiptDate)), "[$-en-US]mmm d, yyyy"))
+                  X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 245 / 1280, 18 / 640)
+                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 71, 102) / 16
+                  Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 220 / 1280, 530 / 640)
+                  Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 65, 34) / 16
+                  Text: |-
+                    =If(IsBlank(ThisItem.farmName) && !IsBlank(ThisItem.deliveredTo), "Delivered to: " & ThisItem.deliveredTo, "Farm: " & Coalesce(ThisItem.farmName, "—"))
                   Size: =dfBrand.Size
                   Color: =ColorValue("#486568")
+                  FontWeight: =FontWeight.Normal
+                  Wrap: =false
+                  Tooltip: =Self.Text
+                  PaddingTop: =0
+                  PaddingBottom: =0
+            - dfRowAddressTitle:
+                Control: Label@2.5.1
+                Properties:
+                  X: =dfReceipt.Width * 470 / 1280
+                  Y: =dfBrand.Size * 16 / 16
+                  Width: =dfReceipt.Width * 262 / 1280
+                  Height: =dfBrand.Size * 53 / 16
+                  Visible: =dfReceipt.Width >= dfReceipt.Height
+                  Text: ="Address"
+                  Size: =dfBrand.Size
+                  Color: =ColorValue("#486568")
+                  FontWeight: =FontWeight.Normal
+                  Wrap: =false
+                  PaddingTop: =0
+                  PaddingBottom: =0
+            - dfRowAddress:
+                Control: Label@2.5.1
+                Properties:
+                  X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 470 / 1280, 18 / 640)
+                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 56, 136) / 16
+                  Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 262 / 1280, 530 / 640)
+                  Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 88, 58) / 16
+                  Text: |-
+                    =If(dfReceipt.Width >= dfReceipt.Height, "", "Address: ") & With({fullAddress: Coalesce(TrimEnds(ThisItem.deliveryAddress), "—"), most: 95}, If(Len(fullAddress) > most, Left(fullAddress, most) & "…", fullAddress))
+                  Size: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 0.875, 0.9375)
+                  Color: =If(dfReceipt.Width >= dfReceipt.Height, ColorValue("#183B3C"), ColorValue("#486568"))
+                  FontWeight: =If(dfReceipt.Width >= dfReceipt.Height, FontWeight.Semibold, FontWeight.Normal)
+                  Wrap: =true
+                  Tooltip: =ThisItem.deliveryAddress
+                  PaddingTop: =0
+                  PaddingBottom: =0
+            - dfRowOrderTitle:
+                Control: Label@2.5.1
+                Properties:
+                  X: =dfReceipt.Width * 738 / 1280
+                  Y: =dfBrand.Size * 16 / 16
+                  Width: =dfReceipt.Width * 118 / 1280
+                  Height: =dfBrand.Size * 53 / 16
+                  Visible: =dfReceipt.Width >= dfReceipt.Height
+                  Text: ="Sales order"
+                  Size: =dfBrand.Size
+                  Color: =ColorValue("#486568")
+                  FontWeight: =FontWeight.Normal
+                  Wrap: =false
+                  PaddingTop: =0
+                  PaddingBottom: =0
+            - dfRowOrder:
+                Control: Label@2.5.1
+                Properties:
+                  X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 738 / 1280, 18 / 640)
+                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 71, 196) / 16
+                  Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 118 / 1280, 295 / 640)
+                  Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 65, 34) / 16
+                  Text: |-
+                    =If(dfReceipt.Width >= dfReceipt.Height, "", "Sales order: ") & Coalesce(ThisItem.salesOrderNo, "—")
+                  Size: =If(dfReceipt.Width >= dfReceipt.Height, dfBrand.Size * 1.125, dfBrand.Size)
+                  Color: =If(dfReceipt.Width >= dfReceipt.Height, ColorValue("#183B3C"), ColorValue("#486568"))
+                  FontWeight: =If(dfReceipt.Width >= dfReceipt.Height, FontWeight.Semibold, FontWeight.Normal)
+                  Wrap: =false
+                  PaddingTop: =0
+                  PaddingBottom: =0
+            - dfRowDateTitle:
+                Control: Label@2.5.1
+                Properties:
+                  X: =dfReceipt.Width * 860 / 1280
+                  Y: =dfBrand.Size * 16 / 16
+                  Width: =dfReceipt.Width * 125 / 1280
+                  Height: =dfBrand.Size * 53 / 16
+                  Visible: =dfReceipt.Width >= dfReceipt.Height
+                  Text: ="Delivery date"
+                  Size: =dfBrand.Size
+                  Color: =ColorValue("#486568")
+                  FontWeight: =FontWeight.Normal
+                  Wrap: =false
+                  PaddingTop: =0
+                  PaddingBottom: =0
+            - dfRowDate:
+                Control: Label@2.5.1
+                Properties:
+                  X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 860 / 1280, 18 / 640)
+                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 71, 232) / 16
+                  Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 125 / 1280, 295 / 640)
+                  Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 65, 34) / 16
+                  Text: |-
+                    =If(dfReceipt.Width >= dfReceipt.Height, "", "Delivery date: ") & If(IsBlank(ThisItem.receiptDate), "—", Text(DateValue(Text(ThisItem.receiptDate)), "[$-en-US]mmm d, yyyy"))
+                  Size: =If(dfReceipt.Width >= dfReceipt.Height, dfBrand.Size * 1.125, dfBrand.Size)
+                  Color: =If(dfReceipt.Width >= dfReceipt.Height, ColorValue("#183B3C"), ColorValue("#486568"))
+                  FontWeight: =If(dfReceipt.Width >= dfReceipt.Height, FontWeight.Semibold, FontWeight.Normal)
+                  Wrap: =false
                   PaddingTop: =0
                   PaddingBottom: =0
             - dfOpen:
                 Control: Classic/Button@2.2.0
                 Properties:
                   X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 1181 / 1280, 545 / 640) - Self.Width
-                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 47, 124) / 16
+                  Y: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 47, 200) / 16
                   Width: =dfBrand.Size * 10.5
                   Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 53, 68) / 16
                   Text: =If(ThisItem.detailsInitialized, Switch(dfRowStatus.Text, "Pending", "Start", "In Progress", "Continue", "View"), "View")
@@ -392,14 +553,17 @@
                   Set(dfView, "Loads"); true
               );
               Set(dfBusy, false)
-            Fill: =ColorValue("#DCF0E8")
-            Color: =ColorValue("#486568")
+            Fill: =Color.White
+            Color: =ColorValue("#08665E")
             HoverFill: =ColorValue("#183B3C")
             HoverColor: =Color.White
             PressedFill: =ColorValue("#183B3C")
             PressedColor: =Color.White
             Size: =dfBrand.Size
-            BorderThickness: =0
+            BorderThickness: =2
+            BorderColor: =ColorValue("#08665E")
+            HoverBorderColor: =ColorValue("#183B3C")
+            PressedBorderColor: =ColorValue("#183B3C")
             PaddingTop: =0
             PaddingBottom: =0
       - dfReceiptScroll:
@@ -408,7 +572,7 @@
           Properties:
             X: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 20 / 1280, 10 / 640)
             Width: =Parent.Width - Self.X * 2
-            Y: =dfSubtitle.Y + dfSubtitle.Height + dfBrand.Size * 0.75
+            Y: =If(dfReceipt.Width >= dfReceipt.Height, dfSubtitle.Y + dfSubtitle.Height, dfTitle.Y + dfTitle.Height) + dfBrand.Size * 0.75
             Height: =dfHome.Y - Self.Y - dfBrand.Size * 0.75
             Visible: =dfView = "Receipt"
             LayoutDirection: =LayoutDirection.Vertical
@@ -2137,7 +2301,8 @@
                         PaddingTop: =0
                         PaddingBottom: =0
                         Wrap: =true
-                        Overflow: =Overflow.Scroll
+                        VerticalAlign: =VerticalAlign.Middle
+                        Overflow: =If(Len(Self.Text) > If(dfReceipt.Width >= dfReceipt.Height, 90, 130), Overflow.Scroll, Overflow.Hidden)
                   - dfFarmNumberTitle:
                       Control: Label@2.5.1
                       Properties:
@@ -2632,16 +2797,19 @@
             Width: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 13.5, 12)
             Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 3.5, 4.5)
             Visible: =dfView = "Receipt"
-            Text: =If(dfCanEdit, "Discard & exit", "Receipts")
+            Text: =If(dfCanEdit, "Discard & exit", "‹  Receipts")
             OnSelect: =Set(dfView, "Receipts")
-            Fill: =ColorValue("#F4F7F5")
-            Color: =ColorValue("#486568")
+            Fill: =Color.White
+            Color: =ColorValue("#08665E")
             HoverFill: =ColorValue("#183B3C")
             HoverColor: =Color.White
             PressedFill: =ColorValue("#183B3C")
             PressedColor: =Color.White
             Size: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 1.125, 1)
-            BorderThickness: =0
+            BorderThickness: =2
+            BorderColor: =ColorValue("#08665E")
+            HoverBorderColor: =ColorValue("#183B3C")
+            PressedBorderColor: =ColorValue("#183B3C")
             PaddingTop: =0
             PaddingBottom: =0
             DisplayMode: =If(dfBusy, DisplayMode.Disabled, DisplayMode.Edit)

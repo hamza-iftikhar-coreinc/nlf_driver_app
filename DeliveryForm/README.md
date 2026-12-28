@@ -6,7 +6,7 @@ The default screen requires only driverLoads and deliveryForms. It reads the rec
 
 ## Restore the two-table app
 
-If the company, driver or vehicle fields show errors after pasting a screen, restore [06-dfOpen.OnSelect.fx](06-dfOpen.OnSelect.fx) in **dfList → dfOpen → OnSelect**. Keep dfBrand.Text and all existing controls. Return to My loads and reopen the receipt to reload the header. Do not run OnStart while you have session drafts.
+If the company, driver or vehicle fields show errors after pasting a screen, restore [06-dfOpen.OnSelect.fx](06-dfOpen.OnSelect.fx) in **dfList → dfOpen → OnSelect**. Keep all existing controls. Return to My loads and reopen the receipt to reload the header. Do not run OnStart while you have session drafts.
 
 Files 02 and 05 must always embed file 06. Run `Test-DeliveryFormDefaults.ps1` before distributing the app files. This check fails if either default YAML depends on the optional connector or differs from the working Open formula.
 
