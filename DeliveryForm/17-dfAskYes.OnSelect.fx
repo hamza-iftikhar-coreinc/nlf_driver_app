@@ -1,4 +1,4 @@
-// Confirm button of the message box. dfAsk is "Start" or "Complete".
+// Confirm button of the message box. dfAsk is "Start", "Remove" or "Complete".
 If(
     dfAsk = "Start",
     Set(dfAsk, "");
@@ -26,6 +26,12 @@ If(
             Notify("The delivery was not started. " & dfStartResult.message, NotificationType.Error, 10000)
         )
     ),
+
+    dfAsk = "Remove",
+    Set(dfAsk, "");
+    Set(dfPhotoBusy, true);
+    Set(dfBusy, true);
+    Select(dfAttacher),
 
     Set(dfAsk, "");
     Set(dfConfirmed, true);

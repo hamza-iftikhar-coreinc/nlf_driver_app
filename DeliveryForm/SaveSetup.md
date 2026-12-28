@@ -12,7 +12,7 @@ Business Central completes the load when its last open delivery is completed. Th
 
 ## 1. Create the flows
 
-The app needs three flows with these exact names: `DeliveryFormSave`, `DeliveryFormStart` and `DeliveryFormComplete`.
+The app needs five flows. This section covers `DeliveryFormSave`, `DeliveryFormStart` and `DeliveryFormComplete`. The scale ticket photo flows have their own guides: [DeliveryFormAttach](../workflows/DeliveryFormAttach.md) and [DeliveryFormDetach](../workflows/DeliveryFormDetach.md). Keep the names exactly as written.
 
 ### DeliveryFormSave
 
@@ -45,7 +45,7 @@ If the two actions are not in the list, the Business Central environment does no
 
 ## 2. Add the flows to the app
 
-In Power Apps Studio, open the **Power Automate** pane, choose **Add flow** and add the two new flows. Refresh `deliveryForms` under **Data**. Then follow **Updating the existing app** in [MIGRATION.md](MIGRATION.md).
+In Power Apps Studio, open the **Power Automate** pane, choose **Add flow** and add all the flows. Under **Data**, refresh `deliveryForms` and add `scaleTicketImages` and `scaleTicketImageContents`. Then follow **Updating the existing app** in [MIGRATION.md](MIGRATION.md).
 
 ## 3. Test as a mapped driver
 
@@ -67,6 +67,13 @@ In Power Apps Studio, open the **Power Automate** pane, choose **Add flow** and 
 | Enter 12000 as the last load odometer and 12500 as Odometer start | Miles since last load shows 500. Complete delivery asks for a reason. The value is still there after Save draft and reopening. |
 | Enter an At delivery reading below Odometer start | Total miles shows a dash. |
 | View a load, go back, then view a different load | A Loading box covers the screen, and only the new load's delivery forms appear. |
+| Type a tare weight without saving, then add a photo of the scale ticket | The photo appears in the list and in Business Central. The tare weight is still there, and Save draft succeeds. |
+| Tap Remove on a photo, then Cancel | The photo stays. |
+| Tap Remove on a photo, then confirm | The photo is gone from the app and Business Central. |
+| Choose a photo over 5 MB | The app refuses it and nothing is sent. |
+| Turn off the connection and add a photo, then turn it on and tap Try again | The photo is attached once. |
+| View a completed delivery with a photo | The photo is listed, without Add photo or Remove. |
+| Tap a photo name, on an open and on a completed delivery | The photo opens in a window that fits its shape. X, or a tap anywhere, returns to the form, with unsaved entries still there. |
 | Complete a valid delivery | Business Central shows Completed. The card shows View. |
 | Complete the last delivery on a load | The app returns to My loads and the load is gone. |
 | Change the form in Business Central while it is open in the app, then Save draft | The save is refused and the entries stay on the screen. |
@@ -74,6 +81,8 @@ In Power Apps Studio, open the **Power Automate** pane, choose **Add flow** and 
 ## Behavior to know
 
 - Entries that were not saved are lost when the driver leaves the form or closes the app.
+- Photos are attached or removed immediately, without Save draft. They are optional and stay attached if the driver discards the other entries.
+- The app lists attached photos by file name. Tap a name to view the photo, also on a completed delivery.
 - If someone changes the form in Business Central while it is open in the app, the driver must reopen it before saving.
 - Start and end times are required to complete. Business Central fills an empty start time when the delivery is started.
 - A saved date or time can be changed but not cleared.

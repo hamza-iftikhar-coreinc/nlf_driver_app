@@ -86,6 +86,63 @@
             Color: =ColorValue("#183B3C")
             Size: =15
             PaddingLeft: =0
+      - dfProbePhoto:
+          Control: AddMedia
+          Properties:
+            X: =20
+            Y: =225
+            Width: =260
+            Height: =48
+            Text: ="+  Add photo"
+            ChangePictureText: ="Photo chosen"
+            UseMobileCamera: =false
+            OnChange: |-
+              =Set(dfProbeA, JSON(dfProbePhoto.Media, JSONFormat.IncludeBinaryData));
+              Set(dfProbeB, JSON(dfProbeImage.Image, JSONFormat.IncludeBinaryData));
+              Set(dfProbeC, "");
+              Set(dfProbeD, "")
+            Size: =14
+            Fill: =ColorValue("#DCF0E8")
+            Color: =ColorValue("#08665E")
+      - dfProbeImage:
+          Control: Image
+          Properties:
+            X: =300
+            Y: =225
+            Width: =80
+            Height: =80
+            Image: =dfProbePhoto.Media
+      - dfProbeCheck:
+          Control: Classic/Button@2.2.0
+          Properties:
+            X: =400
+            Y: =225
+            Width: =160
+            Height: =48
+            Text: ="Check photo"
+            OnSelect: |-
+              =Set(dfProbeC, JSON(dfProbeImage.Image, JSONFormat.IncludeBinaryData));
+              ClearCollect(colDfProbe, {photo: dfProbeImage.Image});
+              Set(dfProbeD, JSON(colDfProbe, JSONFormat.IncludeBinaryData))
+            Size: =14
+            Fill: =ColorValue("#08665E")
+            Color: =Color.White
+      - dfProbePhotoSize:
+          Control: Label@2.5.1
+          Properties:
+            X: =20
+            Y: =320
+            Width: =560
+            Height: =200
+            Text: |-
+              ="A   " & Text(Len(dfProbeA)) & "   " & Left(dfProbeA, 34) & Char(10) &
+              "B   " & Text(Len(dfProbeB)) & "   " & Left(dfProbeB, 34) & Char(10) &
+              "C   " & Text(Len(dfProbeC)) & "   " & Left(dfProbeC, 34) & Char(10) &
+              "D   " & Text(Len(dfProbeD)) & "   " & Left(dfProbeD, 34)
+            Color: =ColorValue("#183B3C")
+            Size: =13
+            PaddingLeft: =0
+            VerticalAlign: =VerticalAlign.Top
       - dfProbeShade:
           Control: Classic/Button@2.2.0
           Properties:

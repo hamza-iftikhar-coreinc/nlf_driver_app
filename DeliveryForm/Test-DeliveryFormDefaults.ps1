@@ -28,13 +28,14 @@ if ($source -match 'DriverReceipts|dfBcCompanyId|dfBcEnvironment|dfExpandedRecei
 }
 $tables = [regex]::Matches($source, "'(\w+) \(transport/driver/v1\.0\)'") |
     ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
-if (($tables -join ',') -cne 'deliveryForms,driverLoads,products,stateMiles') {
+if (($tables -join ',') -cne 'deliveryForms,driverLoads,products,scaleTicketImageContents,scaleTicketImages,stateMiles') {
     throw "Unexpected data sources. Found $tables"
 }
 $expected = @(
     @($screen, 'dfLoader', '15-dfLoader.OnSelect.fx'),
     @($screen, 'dfSaver', '16-dfSaver.OnSelect.fx'),
-    @($screen, 'dfAskYes', '17-dfAskYes.OnSelect.fx')
+    @($screen, 'dfAskYes', '17-dfAskYes.OnSelect.fx'),
+    @($screen, 'dfAttacher', '18-dfAttacher.OnSelect.fx')
 )
 foreach ($item in $expected) {
     if ((Get-OnSelect $item[0] $item[1]) -cne (Read-Formula $item[2])) {

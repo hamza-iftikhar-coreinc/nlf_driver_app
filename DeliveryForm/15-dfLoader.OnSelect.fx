@@ -67,6 +67,16 @@ If(
                 miles: If(Mod(entry.miles, 1) = 0, Text(entry.miles, "[$-en-US]0", "en-US"), Text(entry.miles, "[$-en-US]0.##", "en-US"))
             })));
             If(IsEmpty(colDfStateRows), Collect(colDfStateRows, {rowNo: 1, state: "", miles: ""}));
+            // Photos are optional, so the form still opens if they can't be read.
+            Set(dfPhotosRead, IfError(
+                Refresh('scaleTicketImages (transport/driver/v1.0)'), false,
+                ClearCollect(colDfPhotos, Sort(Filter('scaleTicketImages (transport/driver/v1.0)' As photo, photo.deliveryFormId = dfHeader.deliveryFormId), createdAt, SortOrder.Ascending)), false,
+                true
+            ));
+            If(!dfPhotosRead, Clear(colDfPhotos));
+            Set(dfPhotoPending, false);
+            Set(dfPhotoBusy, false);
+            Set(dfPhotoData, "");
             // The name on the form can belong to an earlier driver if the load was reassigned.
             Set(dfSigner, Coalesce(If(dfHeader.driverId = dfLoad.driverId, dfHeader.driverName), User().FullName, dfLoad.driverId));
             Set(dfCurrent,
@@ -140,6 +150,7 @@ If(
             Reset(dfScalePlace);
             Reset(dfGross);
             Reset(dfTare);
+            Reset(dfPhotoPick);
             Reset(dfRecipient);
             Reset(dfFarmNumber);
             Reset(dfHouseNumber);
