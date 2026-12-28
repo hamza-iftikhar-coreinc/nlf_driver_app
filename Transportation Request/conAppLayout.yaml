@@ -1,0 +1,531 @@
+- conAppLayout:
+    Control: GroupContainer@1.5.0
+    Variant: AutoLayout
+    Properties:
+      Fill: =RGBA(246,248,252,1)
+      Height: =Parent.Height
+      LayoutAlignItems: =LayoutAlignItems.Center
+      LayoutDirection: =LayoutDirection.Horizontal
+      PaddingBottom: =8
+      PaddingLeft: =8
+      PaddingRight: =8
+      PaddingTop: =8
+      Width: =Parent.Width
+    Children:
+      - conSidebar:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(9, 25, 48, 1)
+            FillPortions: =0
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =12
+            LayoutMinHeight: =16
+            LayoutMinWidth: =200
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            Width: =220
+          Children:
+            - lblAppTitle:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(255, 255, 255, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Bold
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  Size: =30
+                  Text: ="NFL"
+                  Width: =Parent.Width
+            - lblAppSubtitle:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(210,218,232,1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =30
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  Text: ="Transportation Hub"
+                  Width: =Parent.Width
+            - btnNavRequests:
+                Control: ModernButton@1.0.0
+                Properties:
+                  BasePaletteColor: =RGBA(108, 58, 151, 1)
+                  BorderThickness: =0
+                  Color: =Color.White
+                  Height: =44
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  OnSelect: =Navigate(Screen1, ScreenTransition.Fade)
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                  Text: ="Requests"
+                  Width: =Parent.Width - 20
+      - ScreenContainer1:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(245, 245, 245, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =16
+            PaddingBottom: =16
+            PaddingLeft: =16
+            PaddingRight: =16
+            PaddingTop: =16
+            Width: =Parent.Width - conSidebar.Width
+          Children:
+            - conDashboardHeading:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(246,248,252,1)
+                  FillPortions: =0
+                  Height: =70
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =4
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =20
+                  PaddingRight: =20
+                  PaddingTop: =8
+                  Width: =Parent.Width
+                  X: =40
+                  Y: =40
+                Children:
+                  - lblPageTitle:
+                      Control: Label@2.5.1
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =2
+                        Color: =RGBA(17, 27, 50, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        FocusedBorderThickness: =4
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Bold
+                        Height: =36
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Size: =22
+                        Text: ="Transportation Requests"
+                        Width: =Parent.Width - 40
+                        Wrap: =false
+                  - lblPageSubtitle:
+                      Control: Label@2.5.1
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =2
+                        Color: =RGBA(102,112,133,1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        FocusedBorderThickness: =4
+                        Font: =Font.'Segoe UI'
+                        Height: =24
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Size: =11
+                        Text: ="Create, manage and track transportation requests."
+                        Width: =Parent.Width - 40
+            - MainContainer1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =200
+                  LayoutMinWidth: =16
+                  PaddingBottom: =5
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =5
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                Children:
+                  - HeaderContainer1:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        DropShadow: =DropShadow.None
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =50
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =10
+                        LayoutMinHeight: =50
+                        LayoutMinWidth: =16
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        X: =40
+                        Y: =40
+                      Children:
+                        - btnCreate:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              BasePaletteColor: =RGBA(113, 61, 160, 1)
+                              Height: =34
+                              Icon: ="Add"
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnSelect: |-
+                                =// Reset existing form
+                                ResetForm(frmTransportRequest_2);
+
+                                // Reset previous request
+                                Set(varSelectedRequest, Blank());
+                                Set(varSelectedRequestId, Blank());
+                                Set(varSavedRequestId, Blank());
+                                Set(varSelectedFarm, Blank());
+
+                                // Reset temporary saving snapshot
+                                Set(varSavingRequestSnapshot, Blank());
+
+                                // Reset validation and saving state
+                                Set(varShowValidation, false);
+                                Set(varSaving, false);
+                                Set(varIsEditMode, false);
+
+                                // Reset customer information
+                                Set(varCustomerNo, Blank());
+                                Set(varBillToCustomerNo, Blank());
+                                Set(varSellingCompany, Blank());
+                                Set(varShipToCode, Blank());
+
+                                // Reset pickup location
+                                Set(
+                                    varSelectedPickupLocation,
+                                    Defaults('pickupLocations (transport/management/v1.0)')
+                                );
+
+                                Set(varPickupLocationId, "");
+
+                                // Reset product information
+                                Set(varProductNo, "");
+
+                                Clear(colProductLines);
+                                Clear(colProductLineEdits);
+                                Clear(colProductLinesToSave);
+                                Clear(colDeletedProductLines);
+                                Clear(colProductLineErrors);
+
+                                // Initialize new form
+                                NewForm(frmTransportRequest_2);
+
+                                // Navigate to Create Request screen
+                                Navigate(
+                                    scrTransportForm_2,
+                                    ScreenTransition.None
+                                )
+                              Text: ="Create Request"
+                              Width: =160
+                              Y: =8
+                        - btnEdit:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              Align: =Align.Center
+                              Appearance: =ButtonAppearance.Outline
+                              BasePaletteColor: =RGBA(113, 61, 160, 1)
+                              Height: =40
+                              Icon: ="Edit"
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnSelect: |-
+                                =// Capture selected request before refreshing
+                                Set(
+                                    varSelectedRequestId,
+                                    tblTransportRequests.Selected.'System ID'
+                                );
+
+                                If(
+                                    // Validate request selection
+                                    IsBlank(varSelectedRequestId),
+
+                                    Notify(
+                                        "Please select a transportation request to edit.",
+                                        NotificationType.Warning
+                                    ),
+
+                                    IfError(
+                                        // Refresh Business Central requests
+                                        Refresh(
+                                            'transportRequests (transport/management/v1.0)'
+                                        ),
+
+                                        Notify(
+                                            "Unable to refresh transportation requests. Please try again.",
+                                            NotificationType.Error
+                                        ),
+
+                                        // Retrieve latest selected request
+                                        Set(
+                                            varSelectedRequest,
+                                            LookUp(
+                                                'transportRequests (transport/management/v1.0)',
+                                                'System ID' = varSelectedRequestId
+                                            )
+                                        );
+
+                                        true,
+
+                                        Notify(
+                                            "Unable to verify request status. Please try again.",
+                                            NotificationType.Error
+                                        ),
+
+                                        If(
+                                            // Validate request existence
+                                            IsBlank(varSelectedRequest.'System ID'),
+
+                                            Notify(
+                                                "The selected transportation request could not be found.",
+                                                NotificationType.Warning
+                                            ),
+
+                                            // Prevent editing assigned requests
+                                            !IsBlank(Trim(varSelectedRequest.'Load Form ID')),
+
+                                            Notify(
+                                                "This transportation request cannot be edited because Load Form " &
+                                                varSelectedRequest.'Load Form ID' &
+                                                " has already been generated. Please manage changes through the Load Form workflow.",
+                                                NotificationType.Warning,
+                                                8000
+                                            ),
+
+                                            // Reset validation and saving state
+                                            Set(varShowValidation, false);
+                                            Set(varSaving, false);
+
+                                            // Initialize Edit mode
+                                            Set(varIsEditMode, true);
+
+                                            // Clear previous submission snapshot
+                                            Set(varSavingRequestSnapshot, Blank());
+
+                                            // Initialize current request GUID
+                                            Set(
+                                                varSavedRequestId,
+                                                varSelectedRequest.'System ID'
+                                            );
+
+                                            // Initialize customer information
+                                            Set(
+                                                varCustomerNo,
+                                                varSelectedRequest.'Customer No.'
+                                            );
+
+                                            Set(
+                                                varBillToCustomerNo,
+                                                varSelectedRequest.'Bill-to Customer No.'
+                                            );
+
+                                            Set(
+                                                varSellingCompany,
+                                                varSelectedRequest.'Selling Company'
+                                            );
+
+                                            // Initialize ship-to information
+                                            Set(
+                                                varShipToCode,
+                                                varSelectedRequest.'Ship-to Code'
+                                            );
+
+                                            // Initialize pickup location
+                                            Set(
+                                                varPickupLocationId,
+                                                Text(varSelectedRequest.'Pickup Location ID')
+                                            );
+
+                                            // Reset previous farm selection
+                                            Set(varSelectedFarm, Blank());
+
+                                            // Open existing request in Edit mode
+                                            EditForm(frmTransportRequest_2);
+
+                                            // Navigate without fade animation
+                                            Navigate(
+                                                scrTransportForm_2,
+                                                ScreenTransition.None
+                                            )
+                                        )
+                                    )
+                                )
+                              Size: =14
+                              Text: ="Edit Request"
+                              Width: =145
+                  - tblTransportRequests:
+                      Control: ModernDataGrid@1.8.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        Height: =Parent.Height - Self.Y
+                        Items: =Sort('transportRequests (transport/management/v1.0)','Request ID',SortOrder.Descending)
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =16
+                        OnChange: |-
+                          =Set(
+                              varSelectedRequestId,
+                              tblTransportRequests.Selected.'System ID'
+                          )
+                        PaddingBottom: =0
+                        PaddingTop: =0
+                        PageSize: =10
+                        Pagination: =Pagination.Number
+                        Searchable: =true
+                        SelectMultiple: =false
+                        Width: =Parent.Width - Self.X - 20
+                      Children:
+                        - Special Notes11:
+                            Control: ModernDataGridColumn@1.2.0
+                            Variant: Textual
+                            IsLocked: true
+                            Properties:
+                              FieldDisplayName: ="Special Notes"
+                              FieldName: ="specialNotes"
+                              FieldVariantName: ="textualColumn"
+                              Text: =ThisItem.'Special Notes'
+                        - Requested Delivery Date11:
+                            Control: ModernDataGridColumn@1.2.0
+                            Variant: Textual
+                            IsLocked: true
+                            Properties:
+                              FieldDisplayName: ="Requested Delivery Date"
+                              FieldName: ="requestedDeliveryDate"
+                              FieldVariantName: ="textualColumn"
+                              Text: =ThisItem.'Requested Delivery Date and Time'
+                        - Pickup Location11:
+                            Control: ModernDataGridColumn@1.2.0
+                            Variant: Textual
+                            IsLocked: true
+                            Properties:
+                              FieldDisplayName: ="Pickup Location"
+                              FieldName: ="pickupLocation"
+                              FieldVariantName: ="textualColumn"
+                              Text: =ThisItem.'Pickup Location'
+                        - Farm Destination11:
+                            Control: ModernDataGridColumn@1.2.0
+                            Variant: Textual
+                            IsLocked: true
+                            Properties:
+                              FieldDisplayName: ="Farm Destination"
+                              FieldName: ="farmDestination"
+                              FieldVariantName: ="textualColumn"
+                              Text: =ThisItem.'Farm Destination'
+                        - Quantity_Column2:
+                            Control: ModernDataGridColumn@1.2.0
+                            Variant: Number
+                            IsLocked: true
+                            Properties:
+                              FieldDisplayName: ="Quantity"
+                              FieldName: ="quantity"
+                              FieldVariantName: ="numberColumn"
+                              Value: =ThisItem.Quantity
+                              Visible: =false
+                        - Product11:
+                            Control: ModernDataGridColumn@1.2.0
+                            Variant: Textual
+                            IsLocked: true
+                            Properties:
+                              FieldDisplayName: ="Product"
+                              FieldName: ="product"
+                              FieldVariantName: ="textualColumn"
+                              Text: =ThisItem.Product
+                              Visible: =false
+                        - Selling Company11:
+                            Control: ModernDataGridColumn@1.2.0
+                            Variant: Textual
+                            IsLocked: true
+                            Properties:
+                              FieldDisplayName: ="Selling Company"
+                              FieldName: ="sellingCompany"
+                              FieldVariantName: ="textualColumn"
+                              Text: =ThisItem.'Selling Company'
+                        - Product Lines_Column1:
+                            Control: ModernDataGridColumn@1.2.0
+                            Variant: Number
+                            IsLocked: true
+                            Properties:
+                              FieldDisplayName: ="Product Count"
+                              FieldName: ="productLineCount"
+                              FieldVariantName: ="numberColumn"
+                              Value: =ThisItem.'Product Lines'
+                        - Customer11:
+                            Control: ModernDataGridColumn@1.2.0
+                            Variant: Textual
+                            IsLocked: true
+                            Properties:
+                              FieldDisplayName: ="Customer"
+                              FieldName: ="customer"
+                              FieldVariantName: ="textualColumn"
+                              Text: =ThisItem.Customer
+                        - Date Ordered11:
+                            Control: ModernDataGridColumn@1.2.0
+                            Variant: Textual
+                            IsLocked: true
+                            Properties:
+                              FieldDisplayName: ="Date Ordered"
+                              FieldName: ="dateOrdered"
+                              FieldVariantName: ="textualColumn"
+                              Text: =ThisItem.'Date Ordered'
+                        - Request ID_Column2:
+                            Control: ModernDataGridColumn@1.2.0
+                            Variant: Number
+                            IsLocked: true
+                            Properties:
+                              FieldDisplayName: ="Request ID"
+                              FieldName: ="requestId"
+                              FieldVariantName: ="numberColumn"
+                              Value: =ThisItem.'Request ID'
+            - FooterContainer1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =75
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                  Visible: =false

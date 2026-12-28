@@ -1,0 +1,205 @@
+- conTimePickerOverlay:
+    Control: GroupContainer@1.5.0
+    Variant: ManualLayout
+    Properties:
+      Fill: =RGBA(0, 0, 0, 0.25)
+      Height: =Parent.Height
+      Visible: =varShowTimePicker
+      Width: =Parent.Width
+    Children:
+      - conTimePickerPopup:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =280
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Width: =Min(340, Parent.Width - 20)
+            X: =(Parent.Width - Self.Width) / 2
+            Y: =(Parent.Height - Self.Height) / 2
+          Children:
+            - lblTimePickerTitle:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  Color: =RGBA(15,30,50,1)
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =45
+                  Size: =16
+                  Text: =Switch(varTimePickerField, "Ordered", "Select Order Time", "Delivery", "Select Delivery Time", "Spread", "Select Spread Time", "Select Time")
+                  Width: =Parent.Width
+                  Y: =10
+            - btnHourUp:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderThickness: =0
+                  Color: =RGBA(128, 76, 160, 1)
+                  Fill: =RGBA(245,245,245,1)
+                  Font: =Font.'Segoe UI'
+                  Height: =34
+                  OnSelect: =Set(varPickerHour, Mod(varPickerHour,12)+1)
+                  Size: =14
+                  Text: ="▲"
+                  Tooltip: ="Increase hour"
+                  Width: =60
+                  X: =Parent.Width / 2 + (-120)
+                  Y: =62
+            - btnHourDown:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderThickness: =0
+                  Color: =RGBA(128, 76, 160, 1)
+                  Fill: =RGBA(245,245,245,1)
+                  Font: =Font.'Segoe UI'
+                  Height: =34
+                  OnSelect: =Set(varPickerHour, Mod(varPickerHour+10,12)+1)
+                  Size: =14
+                  Text: ="▼"
+                  Tooltip: ="Decrease hour"
+                  Width: =60
+                  X: =Parent.Width / 2 + (-120)
+                  Y: =154
+            - lblPickerHour:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  Color: =RGBA(15,30,50,1)
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =50
+                  Size: =23
+                  Text: =Text(varPickerHour, "00")
+                  Width: =60
+                  X: =Parent.Width / 2 + (-120)
+                  Y: =100
+            - btnMinuteUp:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderThickness: =0
+                  Color: =RGBA(128, 76, 160, 1)
+                  Fill: =RGBA(245,245,245,1)
+                  Font: =Font.'Segoe UI'
+                  Height: =34
+                  OnSelect: =Set(varPickerMinute, Mod(varPickerMinute+1,60))
+                  Size: =14
+                  Text: ="▲"
+                  Tooltip: ="Increase minute"
+                  Width: =60
+                  X: =Parent.Width / 2 + (-30)
+                  Y: =62
+            - btnMinuteDown:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderThickness: =0
+                  Color: =RGBA(128, 76, 160, 1)
+                  Fill: =RGBA(245,245,245,1)
+                  Font: =Font.'Segoe UI'
+                  Height: =34
+                  OnSelect: =Set(varPickerMinute, Mod(varPickerMinute+59,60))
+                  Size: =14
+                  Text: ="▼"
+                  Tooltip: ="Decrease minute"
+                  Width: =60
+                  X: =Parent.Width / 2 + (-30)
+                  Y: =154
+            - lblPickerMinute:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  Color: =RGBA(15,30,50,1)
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =50
+                  Size: =23
+                  Text: =Text(varPickerMinute, "00")
+                  Width: =60
+                  X: =Parent.Width / 2 + (-30)
+                  Y: =100
+            - btnPeriodUp:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderThickness: =0
+                  Color: =RGBA(128, 76, 160, 1)
+                  Fill: =RGBA(245,245,245,1)
+                  Font: =Font.'Segoe UI'
+                  Height: =34
+                  OnSelect: =Set(varPickerPeriod, If(varPickerPeriod="AM","PM","AM"))
+                  Size: =14
+                  Text: ="▲"
+                  Tooltip: ="Toggle AM or PM"
+                  Width: =60
+                  X: =Parent.Width / 2 + (60)
+                  Y: =62
+            - btnPeriodDown:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderThickness: =0
+                  Color: =RGBA(128, 76, 160, 1)
+                  Fill: =RGBA(245,245,245,1)
+                  Font: =Font.'Segoe UI'
+                  Height: =34
+                  OnSelect: =Set(varPickerPeriod, If(varPickerPeriod="AM","PM","AM"))
+                  Size: =14
+                  Text: ="▼"
+                  Tooltip: ="Toggle AM or PM"
+                  Width: =60
+                  X: =Parent.Width / 2 + (60)
+                  Y: =154
+            - lblPickerPeriod:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  Color: =RGBA(128, 76, 160, 1)
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =50
+                  Size: =19
+                  Text: =varPickerPeriod
+                  Width: =60
+                  X: =Parent.Width / 2 + (60)
+                  Y: =100
+            - lblTimeSeparator:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  Color: =RGBA(15,30,50,1)
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =50
+                  Size: =22
+                  Text: =":"
+                  Width: =30
+                  X: =Parent.Width / 2 - 60
+                  Y: =100
+            - btnTimeCancel:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderThickness: =0
+                  Color: =RGBA(128, 76, 160, 1)
+                  Fill: =RGBA(245,245,245,1)
+                  Font: =Font.'Segoe UI'
+                  OnSelect: =Set(varShowTimePicker, false)
+                  Size: =12
+                  Text: ="Cancel"
+                  Tooltip: ="Cancel"
+                  Width: =110
+                  X: =Parent.Width / 2 - 120
+                  Y: =218
+            - btnTimeApply:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderThickness: =0
+                  Color: =RGBA(255,255,255,1)
+                  Fill: =RGBA(128, 76, 160, 1)
+                  Font: =Font.'Segoe UI'
+                  OnSelect: =With({selectedTime:Text(varPickerHour,"00") & ":" & Text(varPickerMinute,"00") & " " & varPickerPeriod}, Switch(varTimePickerField, "Ordered", Set(varOrderedTime, selectedTime), "Delivery", Set(varDeliveryTime, selectedTime), "Spread", Set(varSpreadTime, selectedTime))); Set(varShowTimePicker, false)
+                  Size: =12
+                  Text: ="Apply"
+                  Tooltip: ="Apply time"
+                  Width: =110
+                  X: =Parent.Width / 2 + 10
+                  Y: =218

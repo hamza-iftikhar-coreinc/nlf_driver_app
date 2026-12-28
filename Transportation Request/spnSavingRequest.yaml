@@ -1,0 +1,9 @@
+- spnSavingRequest:
+    Control: ModernSpinner@1.1.0
+    Properties:
+      Height: =40
+      LabelPosition: =SpinnerLabelPosition.Above
+      Visible: =varSaving
+      Width: =40
+      X: =(Parent.Width - Self.Width) / 2
+      Y: =Parent.Height - Self.Height - 15
