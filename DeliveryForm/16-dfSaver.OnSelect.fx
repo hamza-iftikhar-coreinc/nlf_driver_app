@@ -26,7 +26,7 @@ If(
         ClearCollect(colDfErrors, Filter(
             Table(
                 {part: 1, field: "Date", msg: If(dfCompleting && IsBlank(dfTripDate.SelectedDate), "Choose the delivery date.", "")},
-                {part: 1, field: "Wait", msg: If(!IsBlank(waitText) && !IsMatch(waitText, "[0-9]+([.][0-9]+)?"), "Use numbers only, such as 15.", "")},
+                {part: 1, field: "Wait", msg: If(!IsBlank(waitText) && !IsMatch(waitText, "[0-9]+"), "Use whole minutes, such as 15.", "")},
                 {part: 1, field: "Start", msg: If(dfCompleting && IsBlank(dfStartTime.Text), "Choose the start time.", "")},
                 {part: 1, field: "End", msg: If(dfCompleting && IsBlank(dfEndTime.Text), "Choose the end time.", "")},
                 {part: 2, field: "PrevMiles", msg: If(!IsBlank(prevText) && !IsMatch(prevText, "[0-9]+([.][0-9]+)?"), "Use numbers only, no commas.", "")},
@@ -189,7 +189,21 @@ If(
             DeliveryFormSave.Run(Text(dfSelectedDeliveryId), Text(dfHeader.revision), dfPayload),
             {ok: "false", message: FirstError.Message}
         ));
+        // After a failed save, check whether the delivery was closed while it was open here.
+        Set(dfClosedElsewhere, dfSaveResult.ok <> "true" && IfError(
+            Refresh('deliveryForms (transport/driver/v1.0)'), false,
+            ClearCollect(colDfForms, Filter('deliveryForms (transport/driver/v1.0)' As formRow, formRow.loadFormId = dfLoad.loadFormId)), false,
+            Set(dfFresh, LookUp('deliveryForms (transport/driver/v1.0)' As receipt, receipt.id = dfSelectedDeliveryId)), false,
+            Text(dfFresh.status) = "Completed" || Text(dfFresh.status) = "Cancelled"
+        ));
         If(
+            dfClosedElsewhere,
+            // It can no longer be edited, so leave the form instead of letting every retry fail.
+            Set(dfCanEdit, false);
+            Set(dfHeader, dfFresh);
+            Set(dfView, "Receipts");
+            Notify(dfSelectedNo & " is already " & Lower(Text(dfFresh.status)) & " in Business Central. Your latest changes were not saved. Tap View to see what was recorded.", NotificationType.Warning, 10000),
+
             dfSaveResult.ok <> "true",
             Notify("Not saved to Business Central. " & dfSaveResult.message & " Your entries are still on this screen.", NotificationType.Error, 10000),
 

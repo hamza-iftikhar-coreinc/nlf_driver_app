@@ -59,6 +59,8 @@ In Power Apps Studio, open the **Power Automate** pane, choose **Add flow** and 
 | Tap Time end, choose a time, then Set time | The box shows the chosen time, and it is still there after Save draft and reopening. |
 | Check Truck, Trailer and their descriptions | They match the load in Business Central and cannot be edited. |
 | Enter only a wait time and tap Save draft | It saves and the form stays open. |
+| Enter 15.5 as the wait time | A message below the field asks for whole minutes. Nothing is sent. |
+| Open a delivery in the app, complete it in Business Central, then tap Save draft in the app | The app returns to the delivery forms and says it is already completed. |
 | Save draft twice in a row | Both saves succeed. |
 | Close the app, reopen it and tap Continue | The saved entries come back. |
 | Type letters in Odometer start and tap Save draft | The Miles section opens with a message below the field. Nothing is sent. |

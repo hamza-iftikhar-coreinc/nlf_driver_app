@@ -50,33 +50,48 @@ If(
         )
     ));
     // Every photo change also changes the revision that the next save needs.
-    Set(dfReread, IfError(
-        Refresh('scaleTicketImages (transport/driver/v1.0)'), false,
-        ClearCollect(colDfPhotos, Sort(Filter('scaleTicketImages (transport/driver/v1.0)' As photo, photo.deliveryFormId = dfHeader.deliveryFormId), createdAt, SortOrder.Ascending)), false,
-        Refresh('deliveryForms (transport/driver/v1.0)'), false,
-        Set(dfFresh, LookUp('deliveryForms (transport/driver/v1.0)' As receipt, receipt.id = dfSelectedDeliveryId)), false,
-        !IsBlank(dfFresh.id)
+    Set(dfPhotoReadError, "");
+    // The list is read separately. If only the list fails, the driver can still save.
+    Set(dfPhotosListed, IfError(
+        Refresh('scaleTicketImages (transport/driver/v1.0)'),
+        Set(dfPhotoReadError, "scaleTicketImages: " & FirstError.Message); false,
+        ClearCollect(colDfPhotos, Sort(Filter('scaleTicketImages (transport/driver/v1.0)' As photo, photo.deliveryFormId = dfHeader.deliveryFormId), createdAt, SortOrder.Ascending)),
+        Set(dfPhotoReadError, "scaleTicketImages: " & FirstError.Message); false,
+        true
     ));
-    // After a timeout, the change may still have gone through.
+    // Read the form last, so it has the newest revision.
+    Set(dfReread, IfError(
+        Refresh('deliveryForms (transport/driver/v1.0)'),
+        Set(dfPhotoReadError, "deliveryForms: " & FirstError.Message); false,
+        Set(dfFresh, LookUp('deliveryForms (transport/driver/v1.0)' As receipt, receipt.id = dfSelectedDeliveryId)),
+        Set(dfPhotoReadError, "deliveryForms: " & FirstError.Message); false,
+        !IsBlank(dfFresh.revision)
+    ));
+    // After a timeout, the change may still have gone through. Only the list can show that.
     Set(dfPhotoDone, dfReread && !dfPhotoClash && (
         dfPhotoResult.ok = "true" ||
-        If(
+        (dfPhotosListed && If(
             dfPhotoAction = "Remove",
             CountIf(colDfPhotos As photo, Lower(Text(photo.id)) = Lower(dfPhotoId)) = 0,
             CountIf(colDfPhotos As photo, Lower(Text(photo.requestId)) = Lower(dfPhotoId)) > 0
-        )
+        ))
     ));
     If(
         dfPhotoDone,
         Set(dfHeader, dfFresh);
-        Set(dfPhotosRead, true);
+        Set(dfPhotosRead, dfPhotosListed);
+        If(dfPhotoAction = "Remove", RemoveIf(colDfPhotos, Lower(Text(id)) = Lower(dfPhotoId)));
         Set(dfPhotoPending, false);
         Set(dfPhotoData, "");
         Reset(dfPhotoPick);
-        Notify(If(dfPhotoAction = "Remove", "Photo removed.", "Photo attached to the delivery in Business Central."), NotificationType.Success),
+        If(
+            dfPhotosListed,
+            Notify(If(dfPhotoAction = "Remove", "Photo removed.", "Photo attached to the delivery in Business Central."), NotificationType.Success),
+            Notify("The photo was " & If(dfPhotoAction = "Remove", "removed", "attached") & ", but the photo list could not be loaded. You can still save. " & dfPhotoReadError, NotificationType.Warning, 10000)
+        ),
 
         dfPhotoResult.ok = "true",
-        Notify("The photo was " & If(dfPhotoAction = "Remove", "removed", "attached") & ", but the form could not be refreshed. Tap Try again before saving.", NotificationType.Warning, 10000),
+        Notify("The photo was " & If(dfPhotoAction = "Remove", "removed", "attached") & ", but the form could not be refreshed. Tap Try again before saving. " & dfPhotoReadError, NotificationType.Warning, 10000),
 
         Notify("The photo was not " & If(dfPhotoAction = "Remove", "removed. ", "attached. ") & dfPhotoResult.message & " Your other entries are still on this screen.", NotificationType.Error, 10000)
     );
