@@ -57,7 +57,8 @@ In Power Apps Studio, open the **Power Automate** pane, choose **Add flow** and 
 | Check Time start after starting | It matches the driver's local time. If it is off by whole hours, the time zone needs correcting. |
 | Tap Time end, choose a time, then Cancel | The old value stays. |
 | Tap Time end, choose a time, then Set time | The box shows the chosen time, and it is still there after Save draft and reopening. |
-| Enter only a trailer number and tap Save draft | It saves and the form stays open. |
+| Check Truck, Trailer and their descriptions | They match the load in Business Central and cannot be edited. |
+| Enter only a wait time and tap Save draft | It saves and the form stays open. |
 | Save draft twice in a row | Both saves succeed. |
 | Close the app, reopen it and tap Continue | The saved entries come back. |
 | Type letters in Odometer start and tap Save draft | The Miles section opens with a message below the field. Nothing is sent. |

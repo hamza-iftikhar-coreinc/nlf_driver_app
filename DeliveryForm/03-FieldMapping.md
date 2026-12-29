@@ -22,7 +22,7 @@ The driver API guide defines `GET /deliveryForms({deliveryId})?$expand=products,
 | Section | Power Apps controls | Business Central values |
 | --- | --- | --- |
 | Header | `dfBrand`, `dfTitle`, `dfSubtitle`, `dfMode` | `loadFormId` in the Delivery Forms title, `status` and `detailsInitialized` for Editing / Read only. `companyName` is no longer displayed. |
-| Driver and truck | `dfDriver`, `dfVehicle`, `dfTrailer` | `driverName` or `driverId`, `vehicleNo` or load `truckNo`, `trailerNo` |
+| Driver and truck | `dfDriver`, `dfVehicle`, `dfTruckDesc`, `dfTrailer`, `dfTrailerDesc` | All read-only. `driverName` or `driverId`; `vehicleNo` or load `truckNo`; load `truckAssetDescription`; load `trailerAssetNo` or `trailerNo` (the saved `trailerNo` comes first when the form is not editable); load `trailerAssetDescription`, blank if the trailer shown is not the one on the load. Saving still sends the trailer shown as `trailerNo`. |
 | Time | `dfTripDate`, `dfStartPick`, `dfEndPick` (both open the `dfTimeCard` picker), `dfWaitMins` | `receiptDate`, `timeStart`, `timeEnd`, `waitTimeMinutes`. Hidden labels `dfTripDateText`, `dfStartTime` and `dfEndTime` hold the values to send. |
 | Miles | `dfPrev`, `dfStartMiles`, `dfArrivalMiles`, `dfGap`, `dfTrip` | `previousLoadOdometer`, `odometerStart`, `odometerAtDelivery`, `milesSinceLastLoad`, `totalMiles`. The driver can enter `dfPrev`; an empty box is saved as 0. Read-only forms display stored totals. Open forms recalculate them. Zero readings represent missing entries. |
 | Reasons | `dfShop`, `dfFuel`, `dfEmptyReturn`, `dfOther`, `dfReasonText` | `milesReasonShop`, `milesReasonFuel`, `milesReasonEmptyReturn`, `milesReasonOther`. The last field contains text. |
