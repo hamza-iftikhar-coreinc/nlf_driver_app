@@ -4,8 +4,8 @@ Saves the driver's entries to Business Central. It does not change the delivery'
 
 The app calls it from two buttons:
 
-- **Save draft** saves the entries, even with fields missing.
-- **Complete delivery** saves first, then calls [DeliveryFormComplete](DeliveryFormComplete.md).
+- **Save Draft** saves the entries, even with fields missing.
+- **Complete Delivery** saves first, then calls [DeliveryFormComplete](DeliveryFormComplete.md).
 
 | | |
 | --- | --- |
@@ -163,10 +163,10 @@ The app also limits the delivered quantity to the ordered quantity. Business Cen
 
 Test from the app, signed in as a user mapped to the driver on the load. Running the flow by hand needs a real delivery id and its current revision.
 
-1. Open an In Progress delivery and tap **Save draft**. The app shows "Draft saved to Business Central."
-2. Tap **Save draft** again. It should succeed again, which shows that the app read the new revision.
+1. Open an In Progress delivery and tap **Save Draft**. The app shows "Draft saved to Business Central."
+2. Tap **Save Draft** again. It should succeed again, which shows that the app read the new revision.
 3. Open the same form in Business Central and compare the values. The status should still be In Progress.
-4. Keep the form open in the app, change it in Business Central, then tap **Save draft**. The save should be refused, and the entries should stay on the screen.
+4. Keep the form open in the app, change it in Business Central, then tap **Save Draft**. The save should be refused, and the entries should stay on the screen.
 
 ## If something goes wrong
 

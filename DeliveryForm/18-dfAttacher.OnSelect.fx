@@ -9,7 +9,7 @@ If(
     Set(dfBusy, true);
     Set(dfPhotoBusy, true);
     Set(dfPhotoPending, true);
-    // Use the current revision, so an out-of-date one can't block the photo or Try again.
+    // Use the current revision, so an out-of-date one can't block the photo or Try Again.
     Set(dfReread, IfError(
         Refresh('deliveryForms (transport/driver/v1.0)'), false,
         Set(dfFresh, LookUp('deliveryForms (transport/driver/v1.0)' As receipt, receipt.id = dfSelectedDeliveryId)), false,
@@ -91,7 +91,7 @@ If(
         ),
 
         dfPhotoResult.ok = "true",
-        Notify("The photo was " & If(dfPhotoAction = "Remove", "removed", "attached") & ", but the form could not be refreshed. Tap Try again before saving. " & dfPhotoReadError, NotificationType.Warning, 10000),
+        Notify("The photo was " & If(dfPhotoAction = "Remove", "removed", "attached") & ", but the form could not be refreshed. Tap Try Again before saving. " & dfPhotoReadError, NotificationType.Warning, 10000),
 
         Notify("The photo was not " & If(dfPhotoAction = "Remove", "removed. ", "attached. ") & dfPhotoResult.message & " Your other entries are still on this screen.", NotificationType.Error, 10000)
     );

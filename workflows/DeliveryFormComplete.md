@@ -2,7 +2,7 @@
 
 Marks a delivery as Completed and locks the form. Drivers can't undo this in the app.
 
-The app calls it when the driver taps **Complete delivery** and confirms. The app saves the entries with [DeliveryFormSave](DeliveryFormSave.md) first, reads the new revision, then calls this flow.
+The app calls it when the driver taps **Complete Delivery** and confirms. The app saves the entries with [DeliveryFormSave](DeliveryFormSave.md) first, reads the new revision, then calls this flow.
 
 | | |
 | --- | --- |
@@ -127,9 +127,9 @@ The app treats the call as successful only when `ok` is the text `true`. Otherwi
 - The date and Delivered to are required.
 - At least one product needs a delivered quantity above 0.
 - State miles must add up to the total miles.
-- Odometer start and At delivery must both be filled in or both be empty. Odometer start is required if there is a last load reading.
+- Odometer Start and At delivery must both be filled in or both be empty. Odometer Start is required if there is a last load reading.
 - A contractor name is required if a contractor cut the wood, and a gross weight if there is a tare weight.
-- If Time end is empty, Business Central fills it in from its own clock.
+- If Time End is empty, Business Central fills it in from its own clock.
 - When the last open delivery on a load is completed, Business Central completes the load too.
 
 The app checks more than this. For example, it also requires the signature and both times.
@@ -142,10 +142,10 @@ Test from the app, signed in as a user mapped to the driver on the load. Running
 
 Use a test delivery, because completing it can't be undone in the app.
 
-1. Tap **Complete delivery** with fields missing. The app should mark them, and nothing should be sent.
-2. Fill in the form, tap **Complete delivery** and confirm. The app should show that the delivery is completed.
+1. Tap **Complete Delivery** with fields missing. The app should mark them, and nothing should be sent.
+2. Fill in the form, tap **Complete Delivery** and confirm. The app should show that the delivery is completed.
 3. In Business Central, the status should be Completed. In the app, the card should show **View**.
-4. Complete the last delivery on a load. The app should return to My loads, and the load should be gone.
+4. Complete the last delivery on a load. The app should return to My Loads, and the load should be gone.
 
 ## If something goes wrong
 
@@ -159,4 +159,4 @@ Open the failed run in the flow's run history and select `Run save` to see the f
 | "not available to your driver account" | The load belongs to another driver, or step 6 was missed. |
 | The app shows an error on `DeliveryFormComplete.Run` | The flow isn't in the app, its name is different, or its inputs are missing or in the wrong order. |
 | Always "Business Central rejected the request." | The step isn't named `Run save`, or Business Central sent no message. Check the run history. |
-| The call timed out | The app reads the status again by itself. If the delivery was completed, it shows success. If not, the entries are already saved, so the driver can tap **Complete delivery** again. |
+| The call timed out | The app reads the status again by itself. If the delivery was completed, it shows success. If not, the entries are already saved, so the driver can tap **Complete Delivery** again. |

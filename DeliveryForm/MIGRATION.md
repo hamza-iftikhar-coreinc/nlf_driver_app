@@ -1,6 +1,6 @@
 # Set up the delivery app in a new account
 
-`02-DeliveryForm.yaml` contains the whole current screen: loads, delivery forms, products, state miles, and the Start, Save draft and Complete delivery buttons. Connections and the flow belong to the account, so create them first.
+`02-DeliveryForm.yaml` contains the whole current screen: loads, delivery forms, products, state miles, and the Start, Save Draft and Complete Delivery buttons. Connections and the flow belong to the account, so create them first.
 
 1. **Business Central:** the target environment needs the extension version with the driver API and its driver actions, including scale ticket photos (1.0.0.20 or later). Map each driver to their own Business Central user and give them the **DRIVER TICKET IMAGES** permission set.
 2. **App:** in Power Apps, create a blank canvas app in the new account. Keep the default `Screen1` empty.
@@ -25,7 +25,7 @@ The screen contains no company ID, password or account name, so nothing in the f
 
 1. Complete the Data and Flows steps above, then save a copy of the app.
 2. Replace **App → OnStart** with `01-App.OnStart.fx`.
-3. On a blank test screen, paste `00-PasteTest.yaml`. A date picker, a time box that opens a picker and an **Add photo** button should appear without errors. In preview, choose a photo. Line B should show a large number and start with `data:image`. Delete the test screen.
+3. On a blank test screen, paste `00-PasteTest.yaml`. A date picker, a time box that opens a picker and an **Add Photo** button should appear without errors. In preview, choose a photo. Line B should show a large number and start with `data:image`. Delete the test screen.
 4. Delete `dfReceipt`, paste `02-DeliveryForm.yaml` onto `Screen1` and choose **Run OnStart**.
 
  This discards any changes made to the screen in Studio.

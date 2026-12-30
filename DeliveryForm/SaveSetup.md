@@ -5,10 +5,10 @@
 | Start | Delivery forms, Pending card | Asks for confirmation, sets the delivery to In Progress and opens it. |
 | View | Delivery forms, Pending card | Opens the form read-only. |
 | Continue | Delivery forms, In Progress card | Opens the form for editing. |
-| Save draft | Inside the form | Saves the entries to Business Central, even with fields missing. The form stays open. |
-| Complete delivery | Inside the form | Checks everything, asks for confirmation, saves, completes the delivery and locks the form. |
+| Save Draft | Inside the form | Saves the entries to Business Central, even with fields missing. The form stays open. |
+| Complete Delivery | Inside the form | Checks everything, asks for confirmation, saves, completes the delivery and locks the form. |
 
-Business Central completes the load when its last open delivery is completed. The load then leaves My loads.
+Business Central completes the load when its last open delivery is completed. The load then leaves My Loads.
 
 ## 1. Create the flows
 
@@ -54,37 +54,37 @@ In Power Apps Studio, open the **Power Automate** pane, choose **Add flow** and 
 | Tap View on a Pending delivery | The form opens read-only. Business Central still shows Pending. |
 | Tap Start, then Cancel | Nothing changes. |
 | Tap Start, then confirm | The form opens for editing. Business Central shows In Progress for the delivery and the load. |
-| Check Time start after starting | It matches the driver's local time. If it is off by whole hours, the time zone needs correcting. |
-| Tap Time end, choose a time, then Cancel | The old value stays. |
-| Tap Time end, choose a time, then Set time | The box shows the chosen time, and it is still there after Save draft and reopening. |
+| Check Time Start after starting | It matches the driver's local time. If it is off by whole hours, the time zone needs correcting. |
+| Tap Time End, choose a time, then Cancel | The old value stays. |
+| Tap Time End, choose a time, then Set Time | The box shows the chosen time, and it is still there after Save Draft and reopening. |
 | Check Truck, Trailer and their descriptions | They match the load in Business Central and cannot be edited. |
-| Enter only a wait time and tap Save draft | It saves and the form stays open. |
+| Enter only a wait time and tap Save Draft | It saves and the form stays open. |
 | Enter 15.5 as the wait time | A message below the field asks for whole minutes. Nothing is sent. |
-| Open a delivery in the app, complete it in Business Central, then tap Save draft in the app | The app returns to the delivery forms and says it is already completed. |
-| Save draft twice in a row | Both saves succeed. |
+| Open a delivery in the app, complete it in Business Central, then tap Save Draft in the app | The app returns to the delivery forms and says it is already completed. |
+| Save Draft twice in a row | Both saves succeed. |
 | Close the app, reopen it and tap Continue | The saved entries come back. |
-| Type letters in Odometer start and tap Save draft | The Miles section opens with a message below the field. Nothing is sent. |
-| Tap Complete delivery with fields missing | The first section with a problem opens. Other sections show how many entries to fix. |
+| Type letters in Odometer Start and tap Save Draft | The Miles section opens with a message below the field. Nothing is sent. |
+| Tap Complete Delivery with fields missing | The first section with a problem opens. Other sections show how many entries to fix. |
 | Correct a marked entry | Its message disappears. |
-| Enter a delivered quantity above the ordered quantity and tap Save draft | The Products section opens with "Can't be more than the ordered 2." below the field. An equal quantity is accepted. |
-| Enter 12000 as the last load odometer and 12500 as Odometer start | Miles since last load shows 500. Complete delivery asks for a reason. The value is still there after Save draft and reopening. |
-| Enter an At delivery reading below Odometer start | Total miles shows a dash. |
+| Enter a delivered quantity above the ordered quantity and tap Save Draft | The Products section opens with "Can't be more than the ordered 2." below the field. An equal quantity is accepted. |
+| Enter 12000 as the last load odometer and 12500 as Odometer Start | Miles since last load shows 500. Complete Delivery asks for a reason. The value is still there after Save Draft and reopening. |
+| Enter an At delivery reading below Odometer Start | Total miles shows a dash. |
 | View a load, go back, then view a different load | A Loading box covers the screen, and only the new load's delivery forms appear. |
-| Type a tare weight without saving, then add a photo of the scale ticket | The photo appears in the list and in Business Central. The tare weight is still there, and Save draft succeeds. |
+| Type a tare weight without saving, then add a photo of the scale ticket | The photo appears in the list and in Business Central. The tare weight is still there, and Save Draft succeeds. |
 | Tap Remove on a photo, then Cancel | The photo stays. |
 | Tap Remove on a photo, then confirm | The photo is gone from the app and Business Central. |
 | Choose a photo over 5 MB | The app refuses it and nothing is sent. |
-| Turn off the connection and add a photo, then turn it on and tap Try again | The photo is attached once. |
-| View a completed delivery with a photo | The photo is listed, without Add photo or Remove. |
+| Turn off the connection and add a photo, then turn it on and tap Try Again | The photo is attached once. |
+| View a completed delivery with a photo | The photo is listed, without Add Photo or Remove. |
 | Tap a photo name, on an open and on a completed delivery | The photo opens in a window that fits its shape. X, or a tap anywhere, returns to the form, with unsaved entries still there. |
 | Complete a valid delivery | Business Central shows Completed. The card shows View. |
-| Complete the last delivery on a load | The app returns to My loads and the load is gone. |
-| Change the form in Business Central while it is open in the app, then Save draft | The save is refused and the entries stay on the screen. |
+| Complete the last delivery on a load | The app returns to My Loads and the load is gone. |
+| Change the form in Business Central while it is open in the app, then Save Draft | The save is refused and the entries stay on the screen. |
 
 ## Behavior to know
 
 - Entries that were not saved are lost when the driver leaves the form or closes the app.
-- Photos are attached or removed immediately, without Save draft. They are optional and stay attached if the driver discards the other entries.
+- Photos are attached or removed immediately, without Save Draft. They are optional and stay attached if the driver discards the other entries.
 - The app lists attached photos by file name. Tap a name to view the photo, also on a completed delivery.
 - If someone changes the form in Business Central while it is open in the app, the driver must reopen it before saving.
 - Start and end times are required to complete. Business Central fills an empty start time when the delivery is started.

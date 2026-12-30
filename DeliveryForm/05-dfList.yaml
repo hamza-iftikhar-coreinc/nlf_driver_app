@@ -12,7 +12,7 @@
       TemplateSize: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 156, 294) / 16
       TemplatePadding: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 4, 4) / 16
       ShowScrollbar: =true
-      AccessibleLabel: ="Delivery forms for " & dfLoad.loadFormId
+      AccessibleLabel: ="Delivery Forms for " & dfLoad.loadFormId
     Children:
       - dfRowBackground:
           Control: Label@2.5.1
@@ -77,7 +77,7 @@
             Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 220 / 1280, 530 / 640)
             Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 65, 34) / 16
             Text: |-
-              =If(IsBlank(ThisItem.farmName) && !IsBlank(ThisItem.deliveredTo), "Delivered to: " & ThisItem.deliveredTo, "Farm: " & Coalesce(ThisItem.farmName, "—"))
+              =If(IsBlank(ThisItem.farmName) && !IsBlank(ThisItem.deliveredTo), "Delivered To: " & ThisItem.deliveredTo, "Farm: " & Coalesce(ThisItem.farmName, "—"))
             Size: =dfBrand.Size
             Color: =ColorValue("#486568")
             FontWeight: =FontWeight.Normal
@@ -154,7 +154,7 @@
             Width: =dfReceipt.Width * 125 / 1280
             Height: =dfBrand.Size * 53 / 16
             Visible: =dfReceipt.Width >= dfReceipt.Height
-            Text: ="Delivery date"
+            Text: ="Delivery Date"
             Size: =dfBrand.Size
             Color: =ColorValue("#486568")
             FontWeight: =FontWeight.Normal
@@ -169,7 +169,7 @@
             Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 125 / 1280, 295 / 640)
             Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 65, 34) / 16
             Text: |-
-              =If(dfReceipt.Width >= dfReceipt.Height, "", "Delivery date: ") & If(IsBlank(ThisItem.receiptDate), "—", Text(DateValue(Text(ThisItem.receiptDate)), "[$-en-US]mmm d, yyyy"))
+              =If(dfReceipt.Width >= dfReceipt.Height, "", "Delivery Date: ") & If(IsBlank(ThisItem.receiptDate), "—", Text(DateValue(Text(ThisItem.receiptDate)), "[$-en-US]mmm d, yyyy"))
             Size: =If(dfReceipt.Width >= dfReceipt.Height, dfBrand.Size * 1.125, dfBrand.Size)
             Color: =If(dfReceipt.Width >= dfReceipt.Height, ColorValue("#183B3C"), ColorValue("#486568"))
             FontWeight: =If(dfReceipt.Width >= dfReceipt.Height, FontWeight.Semibold, FontWeight.Normal)

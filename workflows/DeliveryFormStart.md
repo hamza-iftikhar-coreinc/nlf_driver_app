@@ -126,7 +126,7 @@ The app treats the call as successful only when `ok` is the text `true`. Otherwi
 - The form's details must be initialized, and its status must be Pending.
 - `revision` must match the current one.
 - Business Central records who started the delivery and when, and sets the load to In Progress.
-- If Time start is empty, Business Central fills it in from its own clock.
+- If Time Start is empty, Business Central fills it in from its own clock.
 
 Calling it again on a delivery that is already In Progress changes nothing and returns no error.
 
@@ -137,7 +137,7 @@ Test from the app, signed in as a user mapped to the driver on the load. Running
 1. Tap **Start** on a Pending delivery, then **Cancel**. Nothing should change.
 2. Tap **Start** again and confirm. The form should open for editing.
 3. In Business Central, the delivery and its load should both be In Progress.
-4. Check that Time start matches the driver's local time. If it is off by whole hours, the time zone needs correcting.
+4. Check that Time Start matches the driver's local time. If it is off by whole hours, the time zone needs correcting.
 
 ## If something goes wrong
 

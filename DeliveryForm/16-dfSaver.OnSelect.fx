@@ -1,4 +1,4 @@
-// Hidden button dfSaver. dfCompleting is false for Save draft and true for Complete delivery.
+// Hidden button dfSaver. dfCompleting is false for Save Draft and true for Complete Delivery.
 // Checks the entries, saves them, and completes the delivery once the driver has confirmed.
 If(
     IsBlank(dfSelectedDeliveryId) || !dfCanEdit,
@@ -238,7 +238,7 @@ If(
                     If(
                         dfCompleteResult.ok = "true" || Text(dfFresh.status) = "Completed",
                         Set(dfCanEdit, false);
-                        // The load leaves My loads once its last delivery is completed.
+                        // The load leaves My Loads once its last delivery is completed.
                         Set(dfLoadRead, IfError(
                             Refresh('driverLoads (transport/driver/v1.0)'), false,
                             Set(dfLoad, LookUp('driverLoads (transport/driver/v1.0)' As assigned, assigned.id = dfSelectedLoadId)), false,
