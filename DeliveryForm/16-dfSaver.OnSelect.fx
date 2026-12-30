@@ -88,8 +88,8 @@ If(
                 {ordered: LookUp(dfProductRows As p, Text(p.id) = q.lineId).orderedQuantity},
                 If(
                     IsBlank(TrimEnds(q.qty)), "",
-                    !IsMatch(TrimEnds(q.qty), "[0-9]+([.][0-9]+)?"), "Use numbers only, no commas.",
-                    !IsBlank(ordered) && Value(TrimEnds(q.qty), "en-US") > ordered, "Can't be more than the ordered " & Text(ordered) & ".",
+                    !IsMatch(TrimEnds(q.qty), "[0-9]+([.][0-9]+)?"), "Numbers only, no commas.",
+                    !IsBlank(ordered) && Value(TrimEnds(q.qty), "en-US") > ordered, "Can't be more than " & Text(ordered) & ".",
                     ""
                 )
             )
@@ -99,7 +99,7 @@ If(
     // Totals are checked only when the entries behind them are valid.
     If(
         CountIf(colDfErrors, part = 6) > 0,
-        Collect(colDfErrors, {part: 6, field: "ProductTotal", msg: "Correct the marked quantities. Scroll the list to see every product."}),
+        Collect(colDfErrors, {part: 6, field: "ProductTotal", msg: "Correct the marked quantities." & If(CountRows(dfProductRows) > 3, " Scroll the list to see every product.", "")}),
         dfCompleting && CountIf(colDfQuantities As q, Coalesce(IfError(Value(TrimEnds(q.qty), "en-US"), 0), 0) > 0) = 0,
         Collect(colDfErrors, {part: 6, field: "ProductTotal", msg: "Enter a delivered quantity for at least one product."})
     );
@@ -123,7 +123,7 @@ If(
     Set(dfStatesGap, If(CountIf(colDfErrors, part = 3) > 0, 20, 0));
     Set(dfScaleGap, If(CountIf(colDfErrors, part = 4) > 0, 20, 0));
     Set(dfDeliveryGap, If(CountIf(colDfErrors, part = 5) > 0, 20, 0));
-    Set(dfProductsGap, If(CountIf(colDfErrors, part = 6) > 0, 20, 0));
+    Set(dfProductsGap, If(CountIf(colDfErrors, part = 6) > 0, 32, 0));
     Set(dfReviewGap, If(CountIf(colDfErrors, part = 7) > 0, 20, 0));
 
     If(

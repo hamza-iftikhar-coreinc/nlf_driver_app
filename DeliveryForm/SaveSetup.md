@@ -66,7 +66,7 @@ In Power Apps Studio, open the **Power Automate** pane, choose **Add flow** and 
 | Type letters in Odometer Start and tap Save Draft | The Miles section opens with a message below the field. Nothing is sent. |
 | Tap Complete Delivery with fields missing | The first section with a problem opens. Other sections show how many entries to fix. |
 | Correct a marked entry | Its message disappears. |
-| Enter a delivered quantity above the ordered quantity and tap Save Draft | The Products section opens with "Can't be more than the ordered 2." below the field. An equal quantity is accepted. |
+| Enter a delivered quantity above the ordered quantity and tap Save Draft | The Products section opens with "Can't be more than 2." below the field. An equal quantity is accepted. |
 | Enter 12000 as the last load odometer and 12500 as Odometer Start | Miles since last load shows 500. Complete Delivery asks for a reason. The value is still there after Save Draft and reopening. |
 | Enter an At delivery reading below Odometer Start | Total miles shows a dash. |
 | View a load, go back, then view a different load | A Loading box covers the screen, and only the new load's delivery forms appear. |

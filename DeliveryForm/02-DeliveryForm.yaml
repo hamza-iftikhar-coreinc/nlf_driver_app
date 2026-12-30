@@ -623,7 +623,10 @@
                         HoverColor: =Color.White
                         PressedFill: =ColorValue("#183B3C")
                         PressedColor: =Color.White
-                        BorderThickness: =0
+                        BorderThickness: =If(dfTruckClosed && CountIf(colDfErrors, part = 1) > 0, 2, 0)
+                        BorderColor: =ColorValue("#B3261E")
+                        HoverBorderColor: =Self.BorderColor
+                        PressedBorderColor: =Self.BorderColor
                         RadiusTopLeft: =6
                         RadiusTopRight: =6
                         RadiusBottomLeft: =0
@@ -1095,7 +1098,10 @@
                         HoverColor: =Color.White
                         PressedFill: =ColorValue("#183B3C")
                         PressedColor: =Color.White
-                        BorderThickness: =0
+                        BorderThickness: =If(dfMilesClosed && CountIf(colDfErrors, part = 2) > 0, 2, 0)
+                        BorderColor: =ColorValue("#B3261E")
+                        HoverBorderColor: =Self.BorderColor
+                        PressedBorderColor: =Self.BorderColor
                         RadiusTopLeft: =6
                         RadiusTopRight: =6
                         RadiusBottomLeft: =0
@@ -1496,7 +1502,10 @@
                         HoverColor: =Color.White
                         PressedFill: =ColorValue("#183B3C")
                         PressedColor: =Color.White
-                        BorderThickness: =0
+                        BorderThickness: =If(dfStatesClosed && CountIf(colDfErrors, part = 3) > 0, 2, 0)
+                        BorderColor: =ColorValue("#B3261E")
+                        HoverBorderColor: =Self.BorderColor
+                        PressedBorderColor: =Self.BorderColor
                         RadiusTopLeft: =6
                         RadiusTopRight: =6
                         RadiusBottomLeft: =0
@@ -1734,7 +1743,10 @@
                         HoverColor: =Color.White
                         PressedFill: =ColorValue("#183B3C")
                         PressedColor: =Color.White
-                        BorderThickness: =0
+                        BorderThickness: =If(dfScaleClosed && CountIf(colDfErrors, part = 4) > 0, 2, 0)
+                        BorderColor: =ColorValue("#B3261E")
+                        HoverBorderColor: =Self.BorderColor
+                        PressedBorderColor: =Self.BorderColor
                         RadiusTopLeft: =6
                         RadiusTopRight: =6
                         RadiusBottomLeft: =0
@@ -2437,7 +2449,10 @@
                         HoverColor: =Color.White
                         PressedFill: =ColorValue("#183B3C")
                         PressedColor: =Color.White
-                        BorderThickness: =0
+                        BorderThickness: =If(dfDeliveryClosed && CountIf(colDfErrors, part = 5) > 0, 2, 0)
+                        BorderColor: =ColorValue("#B3261E")
+                        HoverBorderColor: =Self.BorderColor
+                        PressedBorderColor: =Self.BorderColor
                         RadiusTopLeft: =6
                         RadiusTopRight: =6
                         RadiusBottomLeft: =0
@@ -2719,7 +2734,7 @@
                         Y: =0
                         Width: =Parent.Width
                         Height: =dfBrand.Size * 66 / 16
-                        Text: =If(dfProductsClosed, "+    ", "−    ") & "Products" & If(dfProductsLoaded, "   (" & Text(CountRows(dfProductRows)) & ")", "") & If(CountIf(colDfErrors, part = 6) > 0, "    •  " & CountIf(colDfErrors, part = 6) & " to Fix", "")
+                        Text: =If(dfProductsClosed, "+    ", "−    ") & "Products" & If(dfProductsLoaded, "   (" & Text(CountRows(dfProductRows)) & ")", "") & If(CountIf(colDfErrors, part = 6) > 0, "    •  " & Max(1, CountIf(colDfErrors, part = 6 && field <> "ProductTotal")) & " to Fix", "")
                         OnSelect: =Set(dfProductsClosed, !dfProductsClosed)
                         Tooltip: =If(dfProductsClosed, "Expand ", "Collapse ") & "Products"
                         Size: =dfBrand.Size * 1.1875
@@ -2732,7 +2747,10 @@
                         HoverColor: =Color.White
                         PressedFill: =ColorValue("#183B3C")
                         PressedColor: =Color.White
-                        BorderThickness: =0
+                        BorderThickness: =If(dfProductsClosed && CountIf(colDfErrors, part = 6) > 0, 2, 0)
+                        BorderColor: =ColorValue("#B3261E")
+                        HoverBorderColor: =Self.BorderColor
+                        PressedBorderColor: =Self.BorderColor
                         RadiusTopLeft: =6
                         RadiusTopRight: =6
                         RadiusBottomLeft: =0
@@ -2916,10 +2934,10 @@
                         - dfErrProduct:
                             Control: Label@2.5.1
                             Properties:
-                              X: =dfProductList.Width * If(dfReceipt.Width >= dfReceipt.Height, 0.45, 0)
-                              Y: =dfProductQty.Y + dfProductQty.Height
-                              Width: =dfProductQty.X + dfProductQty.Width - Self.X
-                              Height: =dfBrand.Size * 24 / 16
+                              X: =dfProductQty.X
+                              Y: =dfProductQty.Y + dfProductQty.Height + dfBrand.Size * 4 / 16
+                              Width: =dfProductQty.Width
+                              Height: =dfBrand.Size * 28 / 16
                               Visible: =!IsBlank(Self.Text)
                               Text: =LookUp(colDfErrors, field = "Product" & Text(ThisItem.id)).msg
                               Size: =dfBrand.Size * 0.9375
@@ -2929,7 +2947,7 @@
                               PaddingRight: =0
                               PaddingTop: =0
                               PaddingBottom: =0
-                              Align: =Align.Right
+                              Align: =Align.Center
                         - dfProductRule:
                             Control: Label@2.5.1
                             Properties:
@@ -2992,7 +3010,10 @@
                         HoverColor: =Color.White
                         PressedFill: =ColorValue("#183B3C")
                         PressedColor: =Color.White
-                        BorderThickness: =0
+                        BorderThickness: =If(dfReviewClosed && CountIf(colDfErrors, part = 7) > 0, 2, 0)
+                        BorderColor: =ColorValue("#B3261E")
+                        HoverBorderColor: =Self.BorderColor
+                        PressedBorderColor: =Self.BorderColor
                         RadiusTopLeft: =6
                         RadiusTopRight: =6
                         RadiusBottomLeft: =0
@@ -3429,8 +3450,8 @@
                               {ordered: LookUp(dfProductRows As p, Text(p.id) = q.lineId).orderedQuantity},
                               If(
                                   IsBlank(TrimEnds(q.qty)), "",
-                                  !IsMatch(TrimEnds(q.qty), "[0-9]+([.][0-9]+)?"), "Use numbers only, no commas.",
-                                  !IsBlank(ordered) && Value(TrimEnds(q.qty), "en-US") > ordered, "Can't be more than the ordered " & Text(ordered) & ".",
+                                  !IsMatch(TrimEnds(q.qty), "[0-9]+([.][0-9]+)?"), "Numbers only, no commas.",
+                                  !IsBlank(ordered) && Value(TrimEnds(q.qty), "en-US") > ordered, "Can't be more than " & Text(ordered) & ".",
                                   ""
                               )
                           )
@@ -3440,7 +3461,7 @@
                   // Totals are checked only when the entries behind them are valid.
                   If(
                       CountIf(colDfErrors, part = 6) > 0,
-                      Collect(colDfErrors, {part: 6, field: "ProductTotal", msg: "Correct the marked quantities. Scroll the list to see every product."}),
+                      Collect(colDfErrors, {part: 6, field: "ProductTotal", msg: "Correct the marked quantities." & If(CountRows(dfProductRows) > 3, " Scroll the list to see every product.", "")}),
                       dfCompleting && CountIf(colDfQuantities As q, Coalesce(IfError(Value(TrimEnds(q.qty), "en-US"), 0), 0) > 0) = 0,
                       Collect(colDfErrors, {part: 6, field: "ProductTotal", msg: "Enter a delivered quantity for at least one product."})
                   );
@@ -3464,7 +3485,7 @@
                   Set(dfStatesGap, If(CountIf(colDfErrors, part = 3) > 0, 20, 0));
                   Set(dfScaleGap, If(CountIf(colDfErrors, part = 4) > 0, 20, 0));
                   Set(dfDeliveryGap, If(CountIf(colDfErrors, part = 5) > 0, 20, 0));
-                  Set(dfProductsGap, If(CountIf(colDfErrors, part = 6) > 0, 20, 0));
+                  Set(dfProductsGap, If(CountIf(colDfErrors, part = 6) > 0, 32, 0));
                   Set(dfReviewGap, If(CountIf(colDfErrors, part = 7) > 0, 20, 0));
 
                   If(
