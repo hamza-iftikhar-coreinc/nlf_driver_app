@@ -6,7 +6,7 @@ The galleries use driverLoads and deliveryForms. The default Open formula (file 
 
 | Studio control | GET entity | Selection |
 | --- | --- | --- |
-| `dfLoadList.Items` | `driverLoads` | The server scopes loads to the driver. Sorted by `loadDate`, then `loadFormId`, newest first. Show `loadFormId`, `truckNo`, `driverName`, `loadDate`, `deliveryFormCount` and `status`. `dfLoadOpen` stores `id` in `dfSelectedLoadId`. |
+| `dfLoadList.Items` | `driverLoads` | Items is `colDfLoads`, a copy filled by OnStart, **Refresh** and **My Loads**, so scrolling doesn't wait for the server. The server scopes loads to the driver. Sorted by `loadDate`, then `loadFormId`, newest first. Show `loadFormId`, `truckNo`, `driverName`, `loadDate`, `deliveryFormCount` and `status`. `dfLoadOpen` stores `id` in `dfSelectedLoadId`. |
 | `dfList.Items` | `deliveryForms` | Filter by the selected `loadFormId`. Show `deliveryFormId`, `salesOrderNo`, `customerName`, `farmName` or destination, `deliveryAddress`, `receiptDate` and `status`. |
 | `dfOpen.OnSelect` | `deliveryForms` | Capture `ThisItem.id` in `dfSelectedDeliveryId`, refresh the load and receipt and check the returned parent GUID. |
 | `dfStateTotal.Text` | `deliveryForms` | Show the saved `stateMilesTotal` separately from the driver's local entries and delivery odometer miles. |

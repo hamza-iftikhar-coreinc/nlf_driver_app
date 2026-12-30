@@ -56,6 +56,8 @@
               IfError(
                   Refresh('driverLoads (transport/driver/v1.0)'),
                   Set(dfView, "Loads"); Notify("Business Central could not load the assignment. " & FirstError.Message, NotificationType.Error),
+                  ClearCollect(colDfLoads, SortByColumns('driverLoads (transport/driver/v1.0)', "loadDate", SortOrder.Descending, "loadFormId", SortOrder.Descending)),
+                  Set(dfView, "Loads"); Notify("Business Central could not load the assignment. " & FirstError.Message, NotificationType.Error),
                   Set(dfView, "Loads"); true
               );
               Set(dfBusy, false)
@@ -94,6 +96,21 @@
             Align: =If(dfReceipt.Width >= dfReceipt.Height, Align.Right, Align.Left)
             PaddingTop: =0
             PaddingBottom: =0
+      - dfLoadWait:
+          Control: Label@2.5.1
+          Properties:
+            X: =dfLoadList.X
+            Y: =dfLoadList.Y
+            Width: =dfLoadList.Width
+            Height: =dfLoadList.Height
+            Visible: =dfView = "Loads" && !dfBusy && CountRows(colDfLoads) * dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 160, 228) / 16 > dfLoadList.Height
+            Text: ="Loading loads…"
+            Size: =dfBrand.Size * 1.125
+            Color: =ColorValue("#486568")
+            FontWeight: =FontWeight.Semibold
+            Align: =Align.Center
+            PaddingTop: =0
+            PaddingBottom: =0
       - dfLoadList:
           Control: Gallery@2.15.0
           Variant: Vertical
@@ -104,9 +121,11 @@
             Width: =dfReceipt.Width * If(dfReceipt.Width >= dfReceipt.Height, 1228 / 1280, 580 / 640)
             Height: =dfReceipt.Height * If(dfReceipt.Width >= dfReceipt.Height, 588 / 768, 859 / 1136)
             Visible: =dfView = "Loads"
-            Items: =SortByColumns('driverLoads (transport/driver/v1.0)', "loadDate", SortOrder.Descending, "loadFormId", SortOrder.Descending)
-            TemplateSize: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 156, 224) / 16
-            TemplatePadding: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 4, 4) / 16
+            Items: =colDfLoads
+            TemplateSize: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 160, 228) / 16
+            TemplatePadding: =0
+            TemplateFill: =ColorValue("#F4F7F5")
+            Fill: =RGBA(0, 0, 0, 0)
             ShowScrollbar: =true
             AccessibleLabel: ="My Loads"
           Children:
@@ -274,7 +293,7 @@
                         Set(dfView, "Loads"); Notify("Business Central could not load the assignment. " & FirstError.Message, NotificationType.Error),
                         ClearCollect(colDfForms, Filter('deliveryForms (transport/driver/v1.0)' As formRow, formRow.loadFormId = dfLoad.loadFormId)),
                         Set(dfView, "Loads"); Notify("Business Central could not load the assignment. " & FirstError.Message, NotificationType.Error),
-                        If(IsBlank(dfLoad.id), Notify("This load is no longer assigned. Refresh My Loads.", NotificationType.Warning), Set(dfView, "Receipts"); true)
+                        If(IsBlank(dfLoad.id), RemoveIf(colDfLoads, id = dfSelectedLoadId); Notify("This load is no longer assigned.", NotificationType.Warning), Set(dfView, "Receipts"); true)
                     );
                     Set(dfBusy, false)
                   Size: =dfBrand.Size * 1.125
@@ -561,6 +580,8 @@
               =Set(dfBusy, true);
               IfError(
                   Refresh('driverLoads (transport/driver/v1.0)'),
+                  Set(dfView, "Loads"); Notify("Business Central could not load the assignment. " & FirstError.Message, NotificationType.Error),
+                  ClearCollect(colDfLoads, SortByColumns('driverLoads (transport/driver/v1.0)', "loadDate", SortOrder.Descending, "loadFormId", SortOrder.Descending)),
                   Set(dfView, "Loads"); Notify("Business Central could not load the assignment. " & FirstError.Message, NotificationType.Error),
                   Set(dfView, "Loads"); true
               );
@@ -2235,7 +2256,10 @@
                         Width: =dfPhotoPick.Width
                         Height: =dfPhotoPick.Height
                         Visible: =!dfScaleClosed && dfCanEdit
-                        Text: =""
+                        Text: =If(dfUnweighed.Value, "No photo needed (Not Weighed)", "")
+                        Size: =dfBrand.Size
+                        Color: =ColorValue("#486568")
+                        Align: =Align.Center
                         Fill: =ColorValue("#DCF0E8")
                   - dfPhotoImage:
                       Control: Image
@@ -2250,9 +2274,9 @@
                       Properties:
                         X: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 670 / 1280, 30 / 640)
                         Y: =dfPhotoTitle.Y + dfPhotoTitle.Height + dfBrand.Size * 4 / 16
-                        Width: =Parent.Width * If(dfPhotoPending, 380, 580) / If(dfReceipt.Width >= dfReceipt.Height, 1280, 640)
+                        Width: =Parent.Width * If(dfPhotoPending && !dfPhotoBusy, 380, 580) / If(dfReceipt.Width >= dfReceipt.Height, 1280, 640)
                         Height: =dfBrand.Size * If(dfReceipt.Width >= dfReceipt.Height, 48, 54) / 16
-                        Visible: =!dfScaleClosed && dfCanEdit
+                        Visible: =!dfScaleClosed && dfCanEdit && !dfUnweighed.Value
                         Text: =If(IsEmpty(colDfPhotos), "+  Add Photo", "+  Add Another Photo")
                         ChangePictureText: =Self.Text
                         AccessibleLabel: ="Add a photo of the scale ticket"
@@ -2303,7 +2327,7 @@
                         Y: =dfPhotoPick.Y
                         Width: =Parent.Width * If(dfReceipt.Width >= dfReceipt.Height, 190 / 1280, 190 / 640)
                         Height: =dfPhotoPick.Height
-                        Visible: =!dfScaleClosed && dfCanEdit && dfPhotoPending
+                        Visible: =!dfScaleClosed && dfCanEdit && dfPhotoPending && !dfPhotoBusy
                         Text: ="Try Again"
                         OnSelect: |-
                           =Set(dfPhotoBusy, true);
@@ -2331,6 +2355,7 @@
                         Visible: =!dfScaleClosed && !IsBlank(Self.Text)
                         Text: |-
                           =If(
+                              dfPhotoBusy, "",
                               dfPhotoPending, If(dfPhotoResult.ok = "true", "Tap Try Again before saving.", dfPhotoAction = "Remove", "The photo is not removed yet.", "The photo is not attached yet."),
                               !dfPhotosRead, "Attached photos could not be loaded.",
                               !dfCanEdit && IsEmpty(colDfPhotos), "No photo attached.",
@@ -3216,6 +3241,7 @@
                           IsBlank(dfLoad.id) || IsBlank(dfHeader.deliveryFormId) ||
                               dfHeader.loadFormId <> dfLoad.loadFormId ||
                               Lower(Text(dfHeader.loadId)) <> Lower(Text(dfSelectedLoadId)),
+                          If(IsBlank(dfLoad.id), RemoveIf(colDfLoads, id = dfSelectedLoadId));
                           Set(dfView, "Loads"); Notify("The assignment changed. Select a current load.", NotificationType.Warning),
 
                           !IfError(
@@ -3613,6 +3639,7 @@
                                           Set(dfLoad, LookUp('driverLoads (transport/driver/v1.0)' As assigned, assigned.id = dfSelectedLoadId)), false,
                                           true
                                       ));
+                                      If(dfLoadRead && IsBlank(dfLoad.id), RemoveIf(colDfLoads, id = dfSelectedLoadId));
                                       Set(dfView, If(dfLoadRead && IsBlank(dfLoad.id), "Loads", "Receipts"));
                                       Notify(
                                           dfSelectedNo & " completed." & If(dfView = "Loads", " That was the last delivery on this load.", ""),

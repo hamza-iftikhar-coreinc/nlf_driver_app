@@ -24,6 +24,7 @@ If(
             IsBlank(dfLoad.id) || IsBlank(dfHeader.deliveryFormId) ||
                 dfHeader.loadFormId <> dfLoad.loadFormId ||
                 Lower(Text(dfHeader.loadId)) <> Lower(Text(dfSelectedLoadId)),
+            If(IsBlank(dfLoad.id), RemoveIf(colDfLoads, id = dfSelectedLoadId));
             Set(dfView, "Loads"); Notify("The assignment changed. Select a current load.", NotificationType.Warning),
 
             !IfError(

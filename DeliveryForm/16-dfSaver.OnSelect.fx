@@ -244,6 +244,7 @@ If(
                             Set(dfLoad, LookUp('driverLoads (transport/driver/v1.0)' As assigned, assigned.id = dfSelectedLoadId)), false,
                             true
                         ));
+                        If(dfLoadRead && IsBlank(dfLoad.id), RemoveIf(colDfLoads, id = dfSelectedLoadId));
                         Set(dfView, If(dfLoadRead && IsBlank(dfLoad.id), "Loads", "Receipts"));
                         Notify(
                             dfSelectedNo & " completed." & If(dfView = "Loads", " That was the last delivery on this load.", ""),

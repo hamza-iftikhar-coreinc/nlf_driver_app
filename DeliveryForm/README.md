@@ -61,7 +61,7 @@ These are Studio clipboard files. The ZIP, if supplied, is a source bundle and c
 
 Keep the pasted screen. Select **Add data** from the top toolbar and follow steps 2 and 3. A signed-in Power Apps account and a pasted screen do not add tables. Confirm both appear under **Data** and choose the appropriate product connection above.
 
-If an earlier OnStart formula shows an invalid argument under `Refresh([@driverLoads])`, replace it with the current startup file. It initializes local state and leaves the first load query to `dfLoadList.Items`. The screen's Refresh button still requires the connected table. Once the connections are present, run OnStart and check App Checker. An empty list of assignments after a successful query is different from an empty Data pane.
+If an earlier OnStart formula shows an invalid argument under `Refresh([@driverLoads])`, replace it with the current startup file. It initializes local state and fills `colDfLoads`, which `dfLoadList` shows. The screen's Refresh button still requires the connected table. Once the connections are present, run OnStart and check App Checker. An empty list of assignments after a successful query is different from an empty Data pane.
 
 ## When My loads works but View load shows a Refresh error
 
@@ -79,7 +79,7 @@ These are individual calls within a longer formula. Keep the selection and assig
 
 ## If Delivery forms shows Assigned or a date instead of a customer
 
-Check **dfList → Items**. This is the gallery for delivery forms. **dfLoadList** is the separate loads gallery and must keep its `driverLoads` source. Confirm that both named tables appear under Data, then set the Items formula for **dfList** to `colDfForms`. **View load** fills this collection before the list opens, so tap it again afterwards.
+Check **dfList → Items**. This is the gallery for delivery forms. **dfLoadList** is the separate loads gallery. Its Items must stay `colDfLoads`, which is filled from `driverLoads`. Confirm that both named tables appear under Data, then set the Items formula for **dfList** to `colDfForms`. **View load** fills this collection before the list opens, so tap it again afterwards.
 
 The rows should display a receipt number, a customer or destination, and the receipt status. If the controls or button were remapped, save a copy of the app, delete only **dfList** inside **dfReceipt**, select **dfReceipt** and paste [05-dfList.yaml](05-dfList.yaml) once as a child. This restores the list and its Open button together. Keep **dfLoadList** and the rest of the screen. Skip this replacement if you already installed the latest complete screen.
 
