@@ -624,7 +624,8 @@
                         PressedFill: =ColorValue("#183B3C")
                         PressedColor: =Color.White
                         BorderThickness: =If(dfTruckClosed && CountIf(colDfErrors, part = 1) > 0, 2, 0)
-                        BorderColor: =ColorValue("#B3261E")
+                        BorderColor: =If(dfTruckClosed && CountIf(colDfErrors, part = 1) > 0, ColorValue("#B3261E"), ColorValue("#08665E"))
+                        FocusedBorderColor: =Self.BorderColor
                         HoverBorderColor: =Self.BorderColor
                         PressedBorderColor: =Self.BorderColor
                         RadiusTopLeft: =6
@@ -1099,7 +1100,8 @@
                         PressedFill: =ColorValue("#183B3C")
                         PressedColor: =Color.White
                         BorderThickness: =If(dfMilesClosed && CountIf(colDfErrors, part = 2) > 0, 2, 0)
-                        BorderColor: =ColorValue("#B3261E")
+                        BorderColor: =If(dfMilesClosed && CountIf(colDfErrors, part = 2) > 0, ColorValue("#B3261E"), ColorValue("#08665E"))
+                        FocusedBorderColor: =Self.BorderColor
                         HoverBorderColor: =Self.BorderColor
                         PressedBorderColor: =Self.BorderColor
                         RadiusTopLeft: =6
@@ -1503,7 +1505,8 @@
                         PressedFill: =ColorValue("#183B3C")
                         PressedColor: =Color.White
                         BorderThickness: =If(dfStatesClosed && CountIf(colDfErrors, part = 3) > 0, 2, 0)
-                        BorderColor: =ColorValue("#B3261E")
+                        BorderColor: =If(dfStatesClosed && CountIf(colDfErrors, part = 3) > 0, ColorValue("#B3261E"), ColorValue("#08665E"))
+                        FocusedBorderColor: =Self.BorderColor
                         HoverBorderColor: =Self.BorderColor
                         PressedBorderColor: =Self.BorderColor
                         RadiusTopLeft: =6
@@ -1744,7 +1747,8 @@
                         PressedFill: =ColorValue("#183B3C")
                         PressedColor: =Color.White
                         BorderThickness: =If(dfScaleClosed && CountIf(colDfErrors, part = 4) > 0, 2, 0)
-                        BorderColor: =ColorValue("#B3261E")
+                        BorderColor: =If(dfScaleClosed && CountIf(colDfErrors, part = 4) > 0, ColorValue("#B3261E"), ColorValue("#08665E"))
+                        FocusedBorderColor: =Self.BorderColor
                         HoverBorderColor: =Self.BorderColor
                         PressedBorderColor: =Self.BorderColor
                         RadiusTopLeft: =6
@@ -2450,7 +2454,8 @@
                         PressedFill: =ColorValue("#183B3C")
                         PressedColor: =Color.White
                         BorderThickness: =If(dfDeliveryClosed && CountIf(colDfErrors, part = 5) > 0, 2, 0)
-                        BorderColor: =ColorValue("#B3261E")
+                        BorderColor: =If(dfDeliveryClosed && CountIf(colDfErrors, part = 5) > 0, ColorValue("#B3261E"), ColorValue("#08665E"))
+                        FocusedBorderColor: =Self.BorderColor
                         HoverBorderColor: =Self.BorderColor
                         PressedBorderColor: =Self.BorderColor
                         RadiusTopLeft: =6
@@ -2748,7 +2753,8 @@
                         PressedFill: =ColorValue("#183B3C")
                         PressedColor: =Color.White
                         BorderThickness: =If(dfProductsClosed && CountIf(colDfErrors, part = 6) > 0, 2, 0)
-                        BorderColor: =ColorValue("#B3261E")
+                        BorderColor: =If(dfProductsClosed && CountIf(colDfErrors, part = 6) > 0, ColorValue("#B3261E"), ColorValue("#08665E"))
+                        FocusedBorderColor: =Self.BorderColor
                         HoverBorderColor: =Self.BorderColor
                         PressedBorderColor: =Self.BorderColor
                         RadiusTopLeft: =6
@@ -3011,7 +3017,8 @@
                         PressedFill: =ColorValue("#183B3C")
                         PressedColor: =Color.White
                         BorderThickness: =If(dfReviewClosed && CountIf(colDfErrors, part = 7) > 0, 2, 0)
-                        BorderColor: =ColorValue("#B3261E")
+                        BorderColor: =If(dfReviewClosed && CountIf(colDfErrors, part = 7) > 0, ColorValue("#B3261E"), ColorValue("#08665E"))
+                        FocusedBorderColor: =Self.BorderColor
                         HoverBorderColor: =Self.BorderColor
                         PressedBorderColor: =Self.BorderColor
                         RadiusTopLeft: =6
